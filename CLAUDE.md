@@ -1,0 +1,46 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Proyecto
+
+Web estática para GitHub Pages que organiza las sesiones de docencia, libros y conocimiento del Google Drive del usuario. Está en fase de prueba de concepto con una única entrada piloto (`aprendizaje-reforzado`). El usuario escribe en español.
+
+**Principio rector: código mínimo sin perder funcionalidad.** Sin frameworks, sin paso de build, sin `package.json`. Antes de añadir un archivo, una dependencia o una abstracción, comprobar si se puede evitar.
+
+## Arquitectura
+
+Tres archivos de código: `index.html` (solo carga librerías y define `#menu`, `#main` y `#toc`), `app.js` y `estilo.css`. El diseño elegido es estilo «documentación técnica» y usa las fuentes del sistema (`system-ui`, `ui-monospace`). **No usar Google Fonts** ni otras fuentes externas: el usuario lo descartó por privacidad (RGPD) y por no depender de servicios externos.
+
+- `app.js` es la lógica común. Construye el menú jerárquico a partir de la lista anidada de `menu.md` (cada elemento con hijos se convierte en un `<details>` plegable) y carga la lección `entradas/<id>.md` según el *hash* de la URL (`#id`; sin hash, `inicio`). Las páginas cambian con la View Transitions API. También genera el índice de la derecha a partir de los `h2`/`h3`: el enlace activo se calcula al hacer scroll y un `.marcador` se desliza con las variables CSS `--y`/`--h`.
+- Los enlaces del índice no usan `href="#..."` sino `scrollIntoView`, porque el hash está reservado para elegir la lección.
+- `estilo.css` define la rejilla menú | lección | índice, las partes fijas al hacer scroll y el despliegue animado de `<details>`. Por debajo de 1100 px se oculta el índice. Por debajo de 700 px el menú pasa a ser una barra fija «☰ Menú» que `app.js` abre y cierra con la clase `.abierto` (tocar una carpeta no la cierra). Las animaciones (`::details-content`, `interpolate-size`, View Transitions) solo funcionan en Chromium; en otros navegadores la web funciona sin ellas.
+- Para comprobar cambios con capturas headless de Edge, cargar la página dentro de un `<iframe>` en una página temporal: Edge headless no baja de ~500 px de ancho y, dentro de iframes, las animaciones CSS no avanzan, así que conviene desactivarlas en la prueba. Borrar la página temporal al terminar.
+- En `menu.md`, un elemento con enlace (`[Título](#id)`) es una lección, y uno sin enlace es una carpeta o una lección pendiente, que se muestra en gris. El menú refleja la estructura de carpetas del Drive.
+- Librerías por CDN con versión fijada: marked, KaTeX y marked-katex-extension (fórmulas `$...$` y `$$...$$`).
+- Los recursos de una entrada viven en `entradas/<id>/`. En el Markdown se referencian **desde la raíz del sitio** (`entradas/<id>/imagen.gif`), porque el HTML resultante se inserta en la página principal.
+- Las entradas resumen el contenido y **enlazan** a los originales en Drive (PDFs, notebooks de Colab, carpetas). No se copian PDFs ni notebooks al repo: solo imágenes ligeras para ilustrar.
+
+## Añadir una entrada
+
+1. Localizar la carpeta en Drive con el conector de Google Drive y leer su contenido (`read_file_content` para PDFs y Markdown). El Drive tiene sincronizados entornos de Python enteros (`.venv`, `__pycache__`, PyTorch…), así que las búsquedas con `'<id>' in ancestors` devuelven cientos de carpetas basura. Hay que recorrer la carpeta nivel a nivel con `parentId = '<id>'` e ignorar `.venv`, `.git` y similares.
+2. Crear `entradas/<id>.md` con la misma estructura que la piloto: título, línea de metadatos con enlace a la carpeta, resumen, tabla de **Materiales**, **Ideas clave** y proyecto o resultados.
+3. Enlazarla en su sitio del árbol de `menu.md` como `[Título](#<id>)` y, si procede, añadirla a «Últimas lecciones» en `entradas/inicio.md`.
+
+## Privacidad
+
+GitHub Pages es público. Muchas carpetas del Drive contienen libros con copyright, archivos de alumnos u otras personas (comprobar el `owner` de cada archivo) o asuntos personales. No copiar al repo archivos de terceros ni PDFs de libros, y confirmar con el usuario antes de hacer *push* de contenido nuevo.
+
+## Vista previa local
+
+No hay build, lint ni tests. `fetch` no funciona con `file://`, así que hace falta un servidor estático:
+
+```powershell
+python -m http.server 8000   # luego abrir http://localhost:8000/
+```
+
+Para comprobar que una entrada se renderiza bien (fórmulas, tablas, imágenes) sin abrir el navegador, se puede hacer una captura con Edge en modo headless y revisarla:
+
+```powershell
+& "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --window-size=1100,2600 --virtual-time-budget=8000 --screenshot="<ruta>\captura.png" "http://localhost:8000/#<id>"
+```

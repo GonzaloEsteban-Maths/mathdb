@@ -1,0 +1,15 @@
+- [Inicio](#inicio)
+- Docencia
+  - Laner · Data Engineering 26-27
+    - Módulo 2 · Deep learning y CNNs
+    - Módulo 4 · IA generativa y RL
+      - Transformers
+      - Agentes, MCP y arneses
+      - RAG
+      - [Aprendizaje reforzado](#aprendizaje-reforzado)
+    - Módulo 5 · XAI y MLOps
+    - Módulo 14 · Docker y Kubernetes
+  - Ironhack · Data science
+  - Mondragon · Data skills
+- Biblioteca
+- Proyectos IA-ML

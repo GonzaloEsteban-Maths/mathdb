@@ -1,0 +1,52 @@
+/* Estructura: menú | lección | índice. Fuentes del sistema, sin descargas externas. */
+:root { --texto: #1f2328; --suave: #8b939c; --acento: #2563eb; --borde: #e5e7eb; interpolate-size: allow-keywords; }
+html { scroll-behavior: smooth; }
+body { margin: 0; display: grid; grid-template-columns: 17rem minmax(0, 1fr) 15rem; min-height: 100vh; font: 16px/1.7 system-ui, sans-serif; color: var(--texto); background: #fff; }
+
+/* Lección */
+#main { box-sizing: border-box; width: 100%; max-width: 48rem; margin: 0 auto; padding: 2.5rem clamp(1.25rem, 4vw, 4rem) 6rem; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: -.02em; }
+h1 { font-size: 2.3rem; margin: .3rem 0 1rem; }
+h2 { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); }
+a { color: var(--acento); }
+code { font: .85em ui-monospace, Consolas, monospace; background: #f3f4f6; padding: .1em .35em; border-radius: 4px; }
+#main img { max-width: 100%; }
+#main table { width: 100%; border-collapse: collapse; }
+#main th, #main td { padding: .5rem .65rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--borde); }
+#main th { font-size: .85rem; color: #57606a; }
+.katex-display { overflow-x: auto; overflow-y: hidden; }
+.ruta { color: var(--suave); font-size: .85rem; margin: 0; }
+
+/* Menú y índice: fijos al hacer scroll; las transiciones de página no los animan */
+#menu, #toc { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; box-sizing: border-box; padding: 2.5rem 1.25rem; }
+#menu { view-transition-name: menu; height: 100vh; background: #f7f8fa; border-right: 1px solid var(--borde); font-size: .9rem; color: var(--suave); }
+#toc { view-transition-name: indice; font-size: .85rem; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+
+/* Menú jerárquico con despliegue animado */
+#menu ul { list-style: none; margin: 0; padding-left: .85rem; }
+#menu > ul { padding-left: 0; }
+#menu li { margin: .1rem 0; }
+#menu li:not(:has(a, summary)) { padding: .25rem .5rem; }
+#menu summary { cursor: pointer; padding: .25rem .5rem; font-weight: 500; color: var(--texto); border-radius: 6px; }
+#menu a { display: block; padding: .25rem .5rem; color: var(--texto); text-decoration: none; border-radius: 6px; transition: background .2s, color .2s; }
+#menu a:hover, #menu summary:hover { background: #eceef1; }
+#menu a.activo { background: #e5edff; color: var(--acento); font-weight: 600; }
+#menu details::details-content { block-size: 0; overflow: hidden; transition: block-size .3s ease, content-visibility .3s allow-discrete; }
+#menu details[open]::details-content { block-size: auto; }
+
+/* Índice con marcador deslizante (app.js fija --y y --h) */
+#toc p { font-weight: 600; margin: 0 0 .75rem; }
+#toc a { display: block; cursor: pointer; color: var(--suave); padding: .3rem 0 .3rem .85rem; border-left: 1px solid var(--borde); transition: color .2s; }
+#toc a.h3 { padding-left: 1.85rem; }
+#toc a:hover, #toc a.activo { color: var(--acento); }
+#toc .marcador { position: absolute; left: 1.25rem; width: 2px; top: var(--y); height: var(--h); background: var(--acento); transition: top .35s ease, height .35s ease; }
+
+/* Pantallas medianas: sin índice. Móvil: el menú es una barra que se despliega (app.js alterna .abierto) */
+@media (max-width: 1100px) { body { grid-template-columns: 15rem minmax(0, 1fr); } #toc { display: none; } }
+@media (max-width: 700px) {
+  body { display: block; }
+  #menu { z-index: 1; height: auto; max-height: 3.2rem; overflow: hidden; padding: 0 1.25rem; border: 0; border-bottom: 1px solid var(--borde); transition: max-height .3s ease; }
+  #menu::before { content: '☰  Menú'; display: block; padding: .8rem 0; cursor: pointer; }
+  #menu.abierto { max-height: 80vh; overflow-y: auto; }
+}
