@@ -50,8 +50,9 @@ Un notebook del usuario se puede mostrar además como página de la web, convert
    ```powershell
    & .\.claude\skills\migrar-drive\ipynb2md.ps1 -Notebook '<ruta descargada>' -Salida 'entradas\<id>-notebook.md' -CarpetaImg 'entradas\<id>\notebook' -RutaWeb 'entradas/<id>/notebook' -Titulo 'Notebook: <nombre>' -Colab 'https://colab.research.google.com/drive/<fileId>'
    ```
-   Baja un nivel los títulos, deja el código en bloques ```` ```python ````, pasa las salidas de texto a bloques ```` ```text ```` (con su propio estilo en `estilo.css`), guarda los PNG aparte, descarta los avisos de stderr y sustituye las salidas HTML (animaciones) por un enlace a Colab.
-4. Enlázalo desde la tabla de Materiales de la entrada: `Notebook de clase · [verlo aquí](#<id>-notebook)`. No hace falta añadirlo a `menu.md`.
+   Baja un nivel los títulos, deja el código en bloques ```` ```python ````, pasa las salidas de texto a bloques ```` ```text ```` (con su propio estilo en `estilo.css`), guarda los PNG de las salidas aparte, descarta los avisos de stderr, recorta las salidas de más de 60 líneas (logs de entrenamiento) y sustituye por un enlace a Colab las salidas HTML (animaciones) y las imágenes incrustadas en las celdas de texto, que suelen ser de terceros (cursos de Kaggle, fotos de producto).
+4. Comprueba el peso: la página debería quedarse en decenas de KB. Si pasa de ~300 KB, busca qué la infla.
+5. En la tabla de Materiales, el enlace del notebook apunta a su página (`[Nombre.ipynb](#<id>-notebook)`), no a Colab: la página ya lleva arriba «Abrir en Colab». No hace falta añadirlo a `menu.md`.
 
 Los scripts `.ps1` de esta skill se guardan en UTF-8 **con BOM**: sin él, PowerShell 5.1 lee mal las tildes.
 

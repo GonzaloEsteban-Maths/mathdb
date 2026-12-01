@@ -12,7 +12,11 @@ $n = 0
 foreach ($c in $nb.cells) {
   $n++
   $src = (& $txt $c.source).TrimEnd()
-  if ($c.cell_type -eq 'markdown') { $md.Add(($src -replace '(?m)^(#{1,5}) ', '#$1 ')); continue }
+  if ($c.cell_type -eq 'markdown') {
+    # Imágenes incrustadas en el texto (base64): suelen ser de terceros (cursos, webs), así que no se copian.
+    $src = $src -replace '!\[[^\]]*\]\(data:image/[^)]+\)', "*(Imagen del notebook original: [verla en Colab]($Colab).)*"
+    $md.Add(($src -replace '(?m)^(#{1,5}) ', '#$1 ')); continue
+  }
   if ($c.cell_type -ne 'code' -or -not $src) { continue }
   $v = & $valla $src; $md.Add("$v" + "python`n$src`n$v")
   $k = 0
@@ -28,6 +32,8 @@ foreach ($c in $nb.cells) {
       $t = if ($d) { & $txt $d.'text/plain' } else { & $txt $o.text }
       if ($o.output_type -eq 'error') { $t = "$($o.ename): $($o.evalue)" }
       $t = ($t -replace '\x1b\[[0-9;?]*[A-Za-z]').TrimEnd()
+      $l = $t -split "`n"   # salidas larguísimas (logs de entrenamiento): principio y final
+      if ($l.Count -gt 60) { $t = ($l[0..19] + "… ($($l.Count - 40) líneas omitidas) …" + $l[-20..-1]) -join "`n" }
       if ($t) { $v = & $valla $t; $md.Add("$v" + "text`n$t`n$v") }
     }
   }
