@@ -27,6 +27,13 @@ Tres archivos de código: `index.html` (solo carga librerías y define `#menu`, 
 2. Crear `entradas/<id>.md` con la misma estructura que la piloto: título, línea de metadatos con enlace a la carpeta, resumen, tabla de **Materiales**, **Ideas clave** y proyecto o resultados.
 3. Enlazarla en su sitio del árbol de `menu.md` como `[Título](#<id>)` y, si procede, añadirla a «Últimas lecciones» en `entradas/inicio.md`.
 
+## Publicación
+
+Repositorio público `GonzaloEsteban-Maths/mathdb`. GitHub Pages sirve la rama `main` desde la raíz en https://gonzaloesteban-maths.github.io/mathdb/, y cada `git push` vuelve a publicar la web en uno o dos minutos. `git push` usa la sesión de `gh` (`gh auth setup-git`).
+
+- **No borrar `.nojekyll`.** Sin ese archivo, GitHub Pages pasa los `.md` por Jekyll, los convierte en `.html`, y `menu.md` y `entradas/*.md` dejan de existir: la web queda vacía.
+- Los commits usan el correo privado de GitHub (`...@users.noreply.github.com`). No hacer commits con el correo personal del usuario.
+
 ## Privacidad
 
 GitHub Pages es público. Muchas carpetas del Drive contienen libros con copyright, archivos de alumnos u otras personas (comprobar el `owner` de cada archivo) o asuntos personales. No copiar al repo archivos de terceros ni PDFs de libros, y confirmar con el usuario antes de hacer *push* de contenido nuevo.
