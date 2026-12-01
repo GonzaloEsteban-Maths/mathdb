@@ -40,6 +40,21 @@ Formatos de enlace:
 
 Los enlaces solo funcionan para quien tenga acceso en Drive. No cambies permisos de compartir: si el usuario quiere que los visitantes los abran, que lo decida él.
 
+### Notebooks como página (solo si el usuario lo pide)
+
+Un notebook del usuario se puede mostrar además como página de la web, convertido a Markdown. El `.ipynb` no se copia: solo el `.md` resultante y sus gráficas en PNG.
+
+1. Descárgalo con `download_file_content`: el conector lo guarda en un archivo local y te da la ruta.
+2. Revisa las salidas antes de publicar: nada de datos de alumnos, rutas personales ni tokens.
+3. Conviértelo con el script de esta skill (no hace falta Python):
+   ```powershell
+   & .\.claude\skills\migrar-drive\ipynb2md.ps1 -Notebook '<ruta descargada>' -Salida 'entradas\<id>-notebook.md' -CarpetaImg 'entradas\<id>\notebook' -RutaWeb 'entradas/<id>/notebook' -Titulo 'Notebook: <nombre>' -Colab 'https://colab.research.google.com/drive/<fileId>'
+   ```
+   Baja un nivel los títulos, deja el código en bloques ```` ```python ````, pasa las salidas de texto a bloques ```` ```text ```` (con su propio estilo en `estilo.css`), guarda los PNG aparte, descarta los avisos de stderr y sustituye las salidas HTML (animaciones) por un enlace a Colab.
+4. Enlázalo desde la tabla de Materiales de la entrada: `Notebook de clase · [verlo aquí](#<id>-notebook)`. No hace falta añadirlo a `menu.md`.
+
+Los scripts `.ps1` de esta skill se guardan en UTF-8 **con BOM**: sin él, PowerShell 5.1 lee mal las tildes.
+
 ## 4. Escribir la entrada
 
 Crea `entradas/<id>.md`, con `<id>` en minúsculas, sin tildes y con guiones (`aprendizaje-reforzado`, `rag`, `agentes-mcp`). Estructura:
@@ -81,7 +96,7 @@ No toques `app.js`, `estilo.css` ni `index.html`. Una entrada nueva es solo cont
 
 ## 6. Comprobar
 
-Arranca el servidor (`python -m http.server 8000`, en segundo plano) y haz una captura headless de Edge como indica `CLAUDE.md`. Si capturas `index.html` directamente, la lección sale **en blanco**: Edge headless no completa la View Transition. Captura una copia temporal (`prueba-tmp.html`) con `<script>document.startViewTransition=null</script>` justo antes de `<script src="app.js">`, abriendo `http://localhost:8000/prueba-tmp.html#<id>`. Revisa en la captura:
+Arranca el servidor en segundo plano (`& .\.claude\skills\migrar-drive\servidor.ps1 -Raiz (Get-Location).Path`; en este equipo no hay Python) y haz una captura headless de Edge como indica `CLAUDE.md`. Si capturas `index.html` directamente, la lección sale **en blanco**: Edge headless no completa la View Transition. Captura una copia temporal (`prueba-tmp.html`) con `<script>document.startViewTransition=null</script>` justo antes de `<script src="app.js">`, abriendo `http://localhost:8000/prueba-tmp.html#<id>`. Revisa en la captura:
 - que las fórmulas se ven bien (KaTeX marca en rojo las que fallan);
 - que las imágenes cargan y las tablas no se desbordan;
 - que el menú marca la entrada y muestra la ruta encima del título.

@@ -33,6 +33,8 @@ El proceso completo (qué copiar y qué enlazar, comprobación y publicación) e
 
 Repositorio público `GonzaloEsteban-Maths/mathdb`. GitHub Pages sirve la rama `main` desde la raíz en https://gonzaloesteban-maths.github.io/mathdb/, y cada `git push` vuelve a publicar la web en uno o dos minutos. `git push` usa la sesión de `gh` (`gh auth setup-git`).
 
+- `git` está en `C:\Program Files\Git\cmd` y `gh` en `C:\Program Files\GitHub CLI`. Ambos están en el PATH del sistema, pero una sesión abierta antes de instalarlos no los ve. Si `git` no se reconoce, recarga el PATH en el mismo comando: `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User'); git status`.
+
 - **No borrar `.nojekyll`.** Sin ese archivo, GitHub Pages pasa los `.md` por Jekyll, los convierte en `.html`, y `menu.md` y `entradas/*.md` dejan de existir: la web queda vacía.
 - Los commits usan el correo privado de GitHub (`...@users.noreply.github.com`). No hacer commits con el correo personal del usuario.
 
@@ -42,10 +44,10 @@ GitHub Pages es público. Muchas carpetas del Drive contienen libros con copyrig
 
 ## Vista previa local
 
-No hay build, lint ni tests. `fetch` no funciona con `file://`, así que hace falta un servidor estático:
+No hay build, lint ni tests. `fetch` no funciona con `file://`, así que hace falta un servidor estático. En este equipo no hay Python (solo el acceso directo de la Microsoft Store), así que se usa el de la skill:
 
 ```powershell
-python -m http.server 8000   # luego abrir http://localhost:8000/
+& .\.claude\skills\migrar-drive\servidor.ps1 -Raiz (Get-Location).Path   # luego abrir http://localhost:8000/
 ```
 
 Para comprobar que una entrada se renderiza bien (fórmulas, tablas, imágenes) sin abrir el navegador, se puede hacer una captura con Edge en modo headless y revisarla:

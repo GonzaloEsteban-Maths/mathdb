@@ -10,7 +10,7 @@ Del Q-Learning tabular a las Deep Q-Networks (DQN, Double DQN y Dueling DQN), pu
 |---|---|
 | [Teoría: Q-Learning, DQN, Double DQN y Dueling DQN](https://drive.google.com/file/d/1_Dr1oIP7upFbnrZb2zuRg3b6e5os_y7-/view) | Apuntes teóricos (PDF, 14 págs.) con ejemplos resueltos |
 | [DQN PyTorch: Flappy Bird](https://drive.google.com/file/d/109KY-xpCUxV3ySAVMKl9m7z7OEGh8Nvr/view) | Guía de la práctica por vídeos y fases |
-| [Aprendizaje Reforzado.ipynb](https://colab.research.google.com/drive/1PsupPpWLHuktMFIERlE_doQg91EYleOt) | Notebook de clase |
+| [Aprendizaje Reforzado.ipynb](https://colab.research.google.com/drive/1PsupPpWLHuktMFIERlE_doQg91EYleOt) | Notebook de clase · [verlo aquí](#aprendizaje-reforzado-notebook) |
 | [Reinforced Learning (PyTorch).ipynb](https://colab.research.google.com/drive/1penOmojACBhkhdS5hN8PlowphSSeNYgF) | Notebook con PyTorch |
 | [Reinforced Learning (TensorFlow).ipynb](https://colab.research.google.com/drive/1kJMf_4B48MKfNWoL_SzjN6Z_RtuZldyc) | Notebook con TensorFlow |
 | [Proyecto Tetris](https://drive.google.com/drive/folders/1BcIRRkJ2aLMovrpr4Rl1v44ztujWhU0C) | Código, [apuntes de desarrollo](https://drive.google.com/file/d/1V49suukjsOGfKg2vcxC19lUmcdKYEu4O/view) e [informe](https://drive.google.com/file/d/1P1lhV4j8Wq01LyfJmE-jnQluTMNKSmF4/view) |
