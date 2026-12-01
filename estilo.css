@@ -10,6 +10,8 @@ h1 { font-size: 2.3rem; margin: .3rem 0 1rem; }
 h2 { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); }
 a { color: var(--acento); }
 code { font: .85em ui-monospace, Consolas, monospace; background: #f3f4f6; padding: .1em .35em; border-radius: 4px; }
+pre { background: #f3f4f6; padding: .8rem 1rem; border-radius: 6px; overflow-x: auto; }
+pre code { padding: 0; }
 #main img { max-width: 100%; }
 #main table { width: 100%; border-collapse: collapse; }
 #main th, #main td { padding: .5rem .65rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--borde); }

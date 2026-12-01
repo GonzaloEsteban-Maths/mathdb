@@ -4,6 +4,7 @@
 
 ## Últimas lecciones
 
+- [Agentes, MCP y arneses](#agentes-mcp-arneses): de una llamada a la API a un agente con herramientas, memoria y un arnés que valida su respuesta. *Laner · Módulo 4*
 - [Aprendizaje reforzado](#aprendizaje-reforzado): del Q-Learning a las DQN y un agente que aprende a jugar al Tetris. *Laner · Módulo 4*
 
 ## Cómo está organizado

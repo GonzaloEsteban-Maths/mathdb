@@ -4,7 +4,7 @@
     - Módulo 2 · Deep learning y CNNs
     - Módulo 4 · IA generativa y RL
       - Transformers
-      - Agentes, MCP y arneses
+      - [Agentes, MCP y arneses](#agentes-mcp-arneses)
       - RAG
       - [Aprendizaje reforzado](#aprendizaje-reforzado)
     - Módulo 5 · XAI y MLOps

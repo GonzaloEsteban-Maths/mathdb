@@ -23,6 +23,8 @@ Tres archivos de código: `index.html` (solo carga librerías y define `#menu`, 
 
 ## Añadir una entrada
 
+El proceso completo (qué copiar y qué enlazar, comprobación y publicación) está en la skill `.claude/skills/migrar-drive/SKILL.md`. En resumen:
+
 1. Localizar la carpeta en Drive con el conector de Google Drive y leer su contenido (`read_file_content` para PDFs y Markdown). El Drive tiene sincronizados entornos de Python enteros (`.venv`, `__pycache__`, PyTorch…), así que las búsquedas con `'<id>' in ancestors` devuelven cientos de carpetas basura. Hay que recorrer la carpeta nivel a nivel con `parentId = '<id>'` e ignorar `.venv`, `.git` y similares.
 2. Crear `entradas/<id>.md` con la misma estructura que la piloto: título, línea de metadatos con enlace a la carpeta, resumen, tabla de **Materiales**, **Ideas clave** y proyecto o resultados.
 3. Enlazarla en su sitio del árbol de `menu.md` como `[Título](#<id>)` y, si procede, añadirla a «Últimas lecciones» en `entradas/inicio.md`.

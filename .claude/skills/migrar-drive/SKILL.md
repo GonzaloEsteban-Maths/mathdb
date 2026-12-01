@@ -1,0 +1,95 @@
+---
+name: migrar-drive
+description: Convierte una carpeta del Google Drive del usuario (una lección, un módulo de docencia, un libro, un proyecto) en una entrada de la web mathdb (GitHub Pages) y la enlaza en el menú. Úsala siempre que el usuario pida migrar, pasar, subir, añadir o publicar contenido del Drive en la web, crear una entrada o lección nueva a partir de una carpeta, o simplemente nombre un tema de su Drive ("haz la de RAG", "añade Transformers", "mete el módulo 5") en este proyecto, aunque no diga "Drive" ni "entrada".
+---
+
+# Migrar una carpeta del Drive a mathdb
+
+Cada entrada de la web es un **resumen navegable** de una carpeta del Drive: cuenta qué hay, extrae las ideas clave y **enlaza** a los originales. No es una copia: los PDFs, notebooks y vídeos siguen en Drive.
+
+La web es pública. Ten presente en todo momento qué es del usuario y qué no, y no publiques nada sin su visto bueno.
+
+Antes de empezar, lee `CLAUDE.md` (arquitectura y reglas) y la entrada piloto `entradas/aprendizaje-reforzado.md`, que es el modelo de tono, estructura y extensión.
+
+## 1. Localizar y recorrer la carpeta
+
+- Busca la carpeta por nombre con `search_files` (`mimeType = 'application/vnd.google-apps.folder'`). Si hay varias candidatas, mira su ruta (`parentId`) y elige la que encaje con lo que pidió el usuario; si sigue habiendo duda, pregúntale.
+- Recorre el contenido **nivel a nivel** con `parentId = '<id>'`. No uses `'<id>' in ancestors`: el Drive tiene entornos de Python sincronizados y devuelve cientos de carpetas basura. Ignora `.venv`, `venv`, `.git`, `__pycache__`, `node_modules`, `site-packages`, checkpoints y modelos (`.pt`, `.pth`, `.h5`, `.ckpt`).
+- Para cada archivo anota: nombre, tipo, `id`, **propietario** y tamaño. El propietario decide qué se puede copiar (paso 3).
+
+## 2. Leer y entender el material
+
+- Lee con `read_file_content` los PDFs de teoría, los Markdown, los informes y las guías de práctica. De los notebooks basta con ver de qué tratan (títulos y celdas de texto).
+- No hace falta leerlo todo: prioriza la teoría y lo que explique el proyecto o los resultados. Si un archivo es enorme, lee lo necesario para resumirlo.
+- Busca lo que hace interesante la entrada: la idea central, las fórmulas clave, resultados concretos (números, métricas, gráficas) y lo aprendido.
+
+## 3. Decidir qué se copia y qué se enlaza
+
+| Material | Qué hacer |
+|---|---|
+| PDFs, notebooks, vídeos, código, carpetas | **Enlazar**, nunca copiar |
+| Imágenes, GIFs o gráficas **del usuario** que ilustren bien | Copiar a `entradas/<id>/` (que pesen poco; si un GIF pasa de ~5 MB, busca otro o prescinde) |
+| Archivos de alumnos u otras personas (otro `owner`) | Solo enlazar, y avisar al usuario |
+| Libros o material con copyright | Solo enlazar o citar; nunca copiar |
+| Datos personales (notas, nombres de alumnos, correos) | No aparecen en la entrada |
+
+Formatos de enlace:
+- Carpeta: `https://drive.google.com/drive/folders/<id>`
+- Archivo: `https://drive.google.com/file/d/<id>/view`
+- Notebook `.ipynb`: `https://colab.research.google.com/drive/<id>`
+
+Los enlaces solo funcionan para quien tenga acceso en Drive. No cambies permisos de compartir: si el usuario quiere que los visitantes los abran, que lo decida él.
+
+## 4. Escribir la entrada
+
+Crea `entradas/<id>.md`, con `<id>` en minúsculas, sin tildes y con guiones (`aprendizaje-reforzado`, `rag`, `agentes-mcp`). Estructura:
+
+```markdown
+# Título
+
+*Mes Año · Contexto (p. ej. Docencia Laner · Módulo 4) · [Carpeta en Drive](https://drive.google.com/drive/folders/<id>)*
+
+Una o dos frases: de qué va y el resultado más llamativo.
+
+## Materiales
+
+| Material | Qué es |
+|---|---|
+| [Nombre legible](enlace) | Descripción corta (tipo, páginas…) |
+
+## Ideas clave
+
+**Concepto.** Explicación breve, con fórmulas en KaTeX ($...$ y $$...$$) cuando ayuden.
+
+## Proyecto / Resultados   ← solo si la carpeta tiene uno
+
+Tablas de resultados, imágenes y una sección «### Lo aprendido».
+```
+
+Estilo:
+- En español, directo y conciso: es un índice de consulta, no un libro. La piloto ronda las 70 líneas, y es una referencia razonable.
+- Las secciones `##` y `###` alimentan el índice lateral, así que dales títulos cortos y útiles.
+- Las imágenes se referencian **desde la raíz del sitio**: `entradas/<id>/archivo.gif`, no `archivo.gif`. Añade texto alternativo y, si aporta, un pie en cursiva.
+- Omite las secciones que no tengan contenido real; no rellenes.
+
+## 5. Enlazarla en el menú y en la portada
+
+- En `menu.md`, sitúa la entrada en el árbol según la ruta de la carpeta en el Drive. Si ya existe el elemento en gris (sin enlace), conviértelo en `[Título](#<id>)`. Si falta la rama, créala con la misma indentación de dos espacios.
+- Añádela al principio de «Últimas lecciones» en `entradas/inicio.md`, con una línea de resumen y su contexto en cursiva.
+
+No toques `app.js`, `estilo.css` ni `index.html`. Una entrada nueva es solo contenido. Si algo no se puede expresar en Markdown, coméntaselo al usuario en lugar de añadir código (principio de código mínimo).
+
+## 6. Comprobar
+
+Arranca el servidor (`python -m http.server 8000`, en segundo plano) y haz una captura headless de Edge como indica `CLAUDE.md`. Si capturas `index.html` directamente, la lección sale **en blanco**: Edge headless no completa la View Transition. Captura una copia temporal (`prueba-tmp.html`) con `<script>document.startViewTransition=null</script>` justo antes de `<script src="app.js">`, abriendo `http://localhost:8000/prueba-tmp.html#<id>`. Revisa en la captura:
+- que las fórmulas se ven bien (KaTeX marca en rojo las que fallan);
+- que las imágenes cargan y las tablas no se desbordan;
+- que el menú marca la entrada y muestra la ruta encima del título.
+
+Borra las capturas y páginas temporales y apaga el servidor al terminar.
+
+## 7. Revisión del usuario y publicación
+
+1. Resume al usuario qué has creado: la entrada, dónde está en el menú, qué imágenes copiaste y **qué archivos de terceros o dudosos encontraste**. Ofrécele verla en local.
+2. **Espera su confirmación** antes de publicar: el *push* hace pública la entrada.
+3. Con su OK, haz commit (en español, p. ej. `Añade entrada: RAG`) con el correo *noreply* de GitHub ya configurado, nunca con su correo personal, y `git push`. Comprueba en uno o dos minutos que `https://gonzaloesteban-maths.github.io/mathdb/#<id>` responde.
