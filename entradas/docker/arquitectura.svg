@@ -1,0 +1,59 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 560' width='1000' height='560' font-family='system-ui, Segoe UI, sans-serif' font-size='13' fill='#1f2328'>
+<defs><marker id='punta' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#1f4e79'/></marker></defs>
+<rect width='1000' height='560' fill='#fff'/>
+<!-- Nivel 1: equipo físico -->
+<rect x='20' y='20' width='760' height='520' rx='10' fill='#f7f8fa' stroke='#c9d3df'/>
+<text x='36' y='44' font-size='15' font-weight='700'>1. Equipo físico</text>
+<rect x='40' y='70' width='170' height='62' rx='6' fill='#fff' stroke='#c9d3df'/>
+<text x='125' y='95' text-anchor='middle' font-weight='600'>Navegador</text>
+<text x='125' y='116' text-anchor='middle' font-family='ui-monospace, Consolas, monospace' font-size='12'>localhost:18080</text>
+<path d='M125,132 L125,300 L248,300' fill='none' stroke='#1f4e79' stroke-width='1.6' stroke-dasharray='6 4' marker-end='url(#punta)'/>
+<text x='60' y='225' font-size='12' fill='#57606a'>túnel SSH</text>
+<text x='60' y='241' font-size='12' fill='#57606a'>(opcional)</text>
+<!-- Registro -->
+<rect x='810' y='200' width='170' height='70' rx='6' fill='#fff' stroke='#c9d3df'/>
+<text x='895' y='228' text-anchor='middle' font-weight='600'>Registro</text>
+<text x='895' y='248' text-anchor='middle' font-size='12' fill='#57606a'>Docker Hub</text>
+<!-- Nivel 2: máquina virtual -->
+<rect x='240' y='60' width='520' height='460' rx='8' fill='#fff' stroke='#1f4e79'/>
+<text x='256' y='84' font-size='15' font-weight='700'>2. Máquina virtual · Ubuntu Server</text>
+<rect x='260' y='100' width='150' height='52' rx='6' fill='#e5edff' stroke='#1f4e79'/>
+<text x='335' y='122' text-anchor='middle' font-weight='600'>Cliente docker</text>
+<text x='335' y='140' text-anchor='middle' font-family='ui-monospace, Consolas, monospace' font-size='11'>docker run / compose</text>
+<line x1='410' y1='126' x2='438' y2='126' stroke='#1f4e79' stroke-width='1.6' marker-end='url(#punta)'/>
+<rect x='440' y='100' width='300' height='52' rx='6' fill='#1f4e79'/>
+<text x='590' y='122' text-anchor='middle' font-weight='600' fill='#fff'>Daemon (dockerd)</text>
+<text x='590' y='140' text-anchor='middle' font-size='12' fill='#fff'>imágenes, contenedores, redes y volúmenes</text>
+<path d='M740,126 L840,126 L860,198' fill='none' stroke='#1f4e79' stroke-width='1.6' marker-end='url(#punta)'/>
+<text x='768' y='118' font-family='ui-monospace, Consolas, monospace' font-size='11' fill='#57606a'>pull</text>
+<!-- Puerto publicado -->
+<rect x='250' y='285' width='120' height='30' rx='4' fill='#fff4c2' stroke='#c9a400'/>
+<text x='310' y='305' text-anchor='middle' font-family='ui-monospace, Consolas, monospace' font-size='12'>127.0.0.1:8080</text>
+<path d='M370,300 L388,300 L388,245 L406,245' fill='none' stroke='#1f4e79' stroke-width='1.6' marker-end='url(#punta)'/>
+<text x='262' y='334' font-size='12' fill='#57606a'>-p 8080:80</text>
+<!-- Nivel 3: red de Compose y contenedores -->
+<rect x='395' y='172' width='350' height='200' rx='8' fill='none' stroke='#8b939c' stroke-dasharray='5 4'/>
+<text x='410' y='192' font-size='13' font-weight='700'>3. Contenedores · red de Compose</text>
+<rect x='408' y='208' width='145' height='72' rx='6' fill='#fff' stroke='#1f4e79' stroke-width='1.5'/>
+<text x='480' y='234' text-anchor='middle' font-weight='600'>web</text>
+<text x='480' y='254' text-anchor='middle' font-family='ui-monospace, Consolas, monospace' font-size='12'>nginx:stable</text>
+<text x='480' y='270' text-anchor='middle' font-family='ui-monospace, Consolas, monospace' font-size='11' fill='#57606a'>puerto 80</text>
+<rect x='600' y='208' width='130' height='72' rx='6' fill='#fff' stroke='#1f4e79' stroke-width='1.5'/>
+<text x='665' y='234' text-anchor='middle' font-weight='600'>herramientas</text>
+<text x='665' y='254' text-anchor='middle' font-family='ui-monospace, Consolas, monospace' font-size='12'>aula-docker:1.0</text>
+<text x='665' y='270' text-anchor='middle' font-family='ui-monospace, Consolas, monospace' font-size='11' fill='#57606a'>curl, nano</text>
+<line x1='600' y1='244' x2='555' y2='244' stroke='#1f4e79' stroke-width='1.6' marker-end='url(#punta)'/>
+<text x='576' y='300' text-anchor='middle' font-family='ui-monospace, Consolas, monospace' font-size='11'>http://web:80</text>
+<!-- Volumen -->
+<line x1='470' y1='280' x2='530' y2='418' stroke='#c9a400' stroke-width='1.6'/>
+<line x1='665' y1='280' x2='620' y2='418' stroke='#c9a400' stroke-width='1.6'/>
+<text x='500' y='392' text-anchor='end' font-family='ui-monospace, Consolas, monospace' font-size='11'>/usr/share/nginx/html</text>
+<text x='500' y='406' text-anchor='end' font-size='11' fill='#57606a'>solo lectura (:ro)</text>
+<text x='650' y='392' font-family='ui-monospace, Consolas, monospace' font-size='11'>/datos</text>
+<text x='650' y='406' font-size='11' fill='#57606a'>lectura y escritura</text>
+<rect x='470' y='418' width='200' height='56' rx='12' fill='#fff4c2' stroke='#c9a400'/>
+<text x='570' y='442' text-anchor='middle' font-weight='600'>Volumen con nombre</text>
+<text x='570' y='461' text-anchor='middle' font-family='ui-monospace, Consolas, monospace' font-size='12'>contenido-web</text>
+<text x='256' y='496' font-size='12' fill='#57606a'>Los contenedores comparten el kernel de la máquina virtual.</text>
+<text x='256' y='512' font-size='12' fill='#57606a'>El volumen sobrevive a docker compose down (no a down -v).</text>
+</svg>

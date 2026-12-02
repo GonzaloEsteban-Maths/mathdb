@@ -3,7 +3,8 @@
   - Ingeniería de datos
     - [SQL y formas normales](#sql-formas-normales)
     - [Modelado dimensional (Kimball)](#modelado-dimensional)
-    - Docker y Kubernetes
+    - [Docker y Docker Compose](#docker)
+    - Kubernetes
     - XAI y MLOps
   - Ciencia de datos e IA
     - Machine learning

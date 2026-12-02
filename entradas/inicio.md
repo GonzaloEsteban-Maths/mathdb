@@ -4,6 +4,7 @@
 
 ## Últimas lecciones
 
+- [Docker y Docker Compose](#docker): imágenes, contenedores, volúmenes y un proyecto de Compose con dos servicios. *Laner · Módulo 14*
 - [Simulation Modeling and Analysis](#simulation-modeling-and-analysis): el manual de Law sobre simulación de eventos discretos, con su índice y las ideas clave. *Biblioteca · Simulación*
 - [Modelado dimensional (Kimball)](#modelado-dimensional): grano, dimensiones y hechos, con el caso del sector asegurador. *Ironhack y Laner · Bases de datos*
 - [SQL y formas normales](#sql-formas-normales): consultas sobre Chinook y normalización paso a paso hasta 4FN. *Ironhack y Laner · Bases de datos*
