@@ -4,6 +4,8 @@
 
 ## Últimas lecciones
 
+- [Modelado dimensional (Kimball)](#modelado-dimensional): grano, dimensiones y hechos, con el caso del sector asegurador. *Ironhack y Laner · Bases de datos*
+- [SQL y formas normales](#sql-formas-normales): consultas sobre Chinook y normalización paso a paso hasta 4FN. *Ironhack y Laner · Bases de datos*
 - [Redes neuronales supervisadas](#rna-supervisadas): Keras de principio a fin y capas de *embedding* para variables categóricas. *Laner · Módulo 2*
 - [Árboles, ensembles e interpretabilidad](#arboles-ensembles): CART, poda, Random Forest y cómo leer la importancia de las variables. *Laner · Módulo 1*
 - [Validación cruzada y selección de variables](#validacion-cruzada): remuestreo, selección, regularización y regresión logística. *Laner · Módulo 1*

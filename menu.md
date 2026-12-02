@@ -14,6 +14,9 @@
     - Módulo 5 · XAI y MLOps
     - Módulo 14 · Docker y Kubernetes
   - Ironhack · Data science
+    - Sistemas de apoyo a la decisión
+      - [SQL y formas normales](#sql-formas-normales)
+      - [Modelado dimensional (Kimball)](#modelado-dimensional)
   - Mondragon · Data skills
 - Biblioteca
 - Proyectos IA-ML
