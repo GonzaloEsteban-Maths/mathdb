@@ -10,7 +10,7 @@ Cómo diseñar un *data warehouse* con la metodología de Kimball: proceso de ne
 |---|---|
 | [Modelado dimensional: el caso del sector asegurador](https://drive.google.com/file/d/1WU0VZHOE57Qn8UvnOJKhQ0OQmNbinbBT/view) | Presentación (PowerPoint, 32 diapositivas): decisiones de diseño una a una |
 | [Diagrama del modelo de seguros](https://drive.google.com/file/d/1b34XWAPItD9ZfifLyumTfYFQ0-cugPnV/view) | Diagrama completo a alta resolución (PNG) |
-| [practica_kimball_enunciado.ipynb](https://colab.research.google.com/drive/1989ZTCVdYVA58V4cInW-FzwaSBLsomKf) | Práctica guiada con DuckDB: Online Retail II y Olist, con sus [datos](https://drive.google.com/drive/folders/1q5CHmndgEA992ZXfmtNU5tXOpSmDxym3) |
+| [practica_kimball_enunciado.ipynb](#modelado-dimensional-practica) | Práctica guiada con DuckDB: Online Retail II y Olist, con sus [datos](https://drive.google.com/drive/folders/1q5CHmndgEA992ZXfmtNU5tXOpSmDxym3) |
 | [Prácticas por sector](https://drive.google.com/drive/folders/1E91zdLo6vmJnA9F87JJBLMJp_GqKYz5v) | Seis enunciados en PDF con su Excel de partida: [salud](https://drive.google.com/file/d/16CI_oQmQZ_f4KgklgmVwOfhswYfCA4SC/view), CRM, educación, finanzas, telecomunicaciones y transporte |
 | [Proyecto de seguros (Laner 25-26)](https://drive.google.com/drive/folders/15LcQp0A7eXtFsz9VaxYsxLlWJNPG9q99) | Versión anterior del caso, con documentación y tablas |
 | [*The Data Warehouse Toolkit*](https://drive.google.com/file/d/1pOrsmnakdhDfMVGtJhVqxlMxgQdHXFfO/view) | Libro de referencia: Kimball y Ross, 3.ª ed. (2013) |
@@ -18,6 +18,12 @@ Cómo diseñar un *data warehouse* con la metodología de Kimball: proceso de ne
 ## Ideas clave
 
 **Cuatro pasos, en este orden.** Elegir el **proceso de negocio** (no el departamento ni la tabla de origen), **declarar el grano** («una fila por…»), identificar las **dimensiones** y, por último, los **hechos**. El grano va primero porque fija qué se puede medir y qué dimensiones tienen sentido.
+
+**El modelo en estrella.** El resultado es una tabla de hechos en el centro, con las claves de cada dimensión y las medidas, rodeada de tablas de dimensiones desnormalizadas que la describen. Cada dimensión se une al hecho con una relación 1 : 0..N.
+
+[![Modelo en estrella: FACT_POLICY_TRANSACTION en el centro, con sus claves foráneas, dos dimensiones degeneradas y dos medidas, rodeada de ocho dimensiones: fecha, tomador, empleado, cobertura, bien cubierto, tipo de transacción, auditoría y perfil del tomador](entradas/modelado-dimensional/estrella-polizas.png)](entradas/modelado-dimensional/estrella-polizas.png)
+
+*La estrella de transacciones de póliza (Kimball, cap. 16). `DIM_DATE` entra con dos roles: fecha de transacción y fecha efectiva. PK: clave primaria; FK: clave foránea; DD: dimensión degenerada. De la presentación del caso de seguros.*
 
 **Tres tipos de tabla de hechos.**
 

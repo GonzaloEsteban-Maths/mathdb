@@ -29,6 +29,10 @@ La recompensa se propaga hacia atrás episodio a episodio (*bootstrapping*). La 
 - **Red objetivo** $\theta^-$: una copia congelada que calcula el objetivo $y = r + \gamma(1-d)\max_{a'} Q(s',a';\theta^-)$, para que no se mueva en cada paso.
 - **Experience replay**: se entrena con lotes al azar de jugadas pasadas, no con la última.
 
+![Red online y red objetivo de DQN: la online valora la acción elegida, la objetivo calcula el máximo futuro y solo la online recibe la retropropagación](entradas/aprendizaje-reforzado/dqn-redes.png)
+
+*Un paso de entrenamiento con γ = 0,9: la red online da $q = 7$ para la acción jugada, la objetivo fija $y = 12$ y la pérdida solo se retropropaga por la online. De los apuntes de teoría.*
+
 **Double DQN.** El `max` sobre estimaciones ruidosas sobreestima. La red online *elige* la acción y la target la *valora*:
 
 $$y = r + \gamma(1-d)\,Q\big(s', \arg\max_{a'} Q(s',a';\theta);\ \theta^-\big)$$

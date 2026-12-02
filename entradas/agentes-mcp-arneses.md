@@ -8,8 +8,8 @@ De una llamada suelta a la API de OpenAI a un agente con herramientas y memoria,
 
 | Material | Qué es |
 |---|---|
-| [01_ejemplos.ipynb](https://colab.research.google.com/drive/1CyRNEFZqXYp7M8V0H1C96_WibOJ00A_N) | Notebook de clase: API, arnés propio, Agents SDK, memoria y herramientas |
-| [02_ejercicios.ipynb](https://colab.research.google.com/drive/1wgKOjCnFsgDY2g4lNd6kZudVEohIlj08) | Ejercicios guiados y reto del agente SQL |
+| [01_ejemplos.ipynb](#agentes-mcp-arneses-ejemplos) | Notebook de clase: API, arnés propio, Agents SDK, memoria y herramientas |
+| [02_ejercicios.ipynb](#agentes-mcp-arneses-ejercicios) | Ejercicios guiados y reto del agente SQL |
 
 ## Ideas clave
 

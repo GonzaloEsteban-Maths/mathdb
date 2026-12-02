@@ -1,0 +1,199 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 700' width='1000' height='700'>
+<defs><marker id='punta' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#1f4e79'/></marker></defs>
+<rect width='1000' height='700' fill='#fff'/>
+<text x='20' y='28' font-family='system-ui, Segoe UI, sans-serif' font-size='17' font-weight='700' fill='#1f2328'>1. Tabla de partida: REGISTRO_PEDIDOS</text>
+<rect x='20' y='42' width='70' height='28' fill='#1f4e79' stroke='#fff'/>
+<text x='27' y='61' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600'>pedido</text>
+<rect x='90' y='42' width='105' height='28' fill='#1f4e79' stroke='#fff'/>
+<text x='97' y='61' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600'>fecha</text>
+<rect x='195' y='42' width='72' height='28' fill='#1f4e79' stroke='#fff'/>
+<text x='202' y='61' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600'>cliente</text>
+<rect x='267' y='42' width='100' height='28' fill='#1f4e79' stroke='#fff'/>
+<text x='274' y='61' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600'>nombre</text>
+<rect x='367' y='42' width='80' height='28' fill='#1f4e79' stroke='#fff'/>
+<text x='374' y='61' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600'>ciudad</text>
+<rect x='447' y='42' width='533' height='28' fill='#1f4e79' stroke='#fff'/>
+<text x='454' y='61' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600'>productos</text>
+<rect x='20' y='70' width='70' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='27' y='88' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>1001</text>
+<rect x='90' y='70' width='105' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='97' y='88' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>2026-09-01</text>
+<rect x='195' y='70' width='72' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='202' y='88' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>C01</text>
+<rect x='267' y='70' width='100' height='26' fill='#fff4c2' stroke='#c9d3df'/>
+<text x='274' y='88' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>Ana López</text>
+<rect x='367' y='70' width='80' height='26' fill='#fff4c2' stroke='#c9d3df'/>
+<text x='374' y='88' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>Sevilla</text>
+<rect x='447' y='70' width='533' height='26' fill='#fde3cf' stroke='#c9d3df'/>
+<text x='454' y='88' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>(P01, Teclado, 25, 2); (P02, Ratón, 15, 1)</text>
+<rect x='20' y='96' width='70' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='27' y='114' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>1002</text>
+<rect x='90' y='96' width='105' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='97' y='114' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>2026-09-02</text>
+<rect x='195' y='96' width='72' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='202' y='114' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>C02</text>
+<rect x='267' y='96' width='100' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='274' y='114' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>Luis Pérez</text>
+<rect x='367' y='96' width='80' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='374' y='114' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>Córdoba</text>
+<rect x='447' y='96' width='533' height='26' fill='#fde3cf' stroke='#c9d3df'/>
+<text x='454' y='114' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>(P02, Ratón, 15, 3); (P03, Monitor, 180, 1)</text>
+<rect x='20' y='122' width='70' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='27' y='140' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>1003</text>
+<rect x='90' y='122' width='105' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='97' y='140' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>2026-09-03</text>
+<rect x='195' y='122' width='72' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='202' y='140' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>C01</text>
+<rect x='267' y='122' width='100' height='26' fill='#fff4c2' stroke='#c9d3df'/>
+<text x='274' y='140' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>Ana López</text>
+<rect x='367' y='122' width='80' height='26' fill='#fff4c2' stroke='#c9d3df'/>
+<text x='374' y='140' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>Sevilla</text>
+<rect x='447' y='122' width='533' height='26' fill='#fde3cf' stroke='#c9d3df'/>
+<text x='454' y='140' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>(P03, Monitor, 180, 2)</text>
+<rect x='20' y='162' width='14' height='14' fill='#fde3cf' stroke='#c9d3df'/>
+<text x='40' y='174' font-family='system-ui, Segoe UI, sans-serif' font-size='13.5' fill='#1f2328'>Varios valores en una celda: incumple 1FN</text>
+<rect x='380' y='162' width='14' height='14' fill='#fff4c2' stroke='#c9d3df'/>
+<text x='400' y='174' font-family='system-ui, Segoe UI, sans-serif' font-size='13.5' fill='#1f2328'>Datos de Ana repetidos: si cambia de ciudad hay que tocar varias filas</text>
+<line x1='60' y1='190' x2='60' y2='220' stroke='#1f4e79' stroke-width='2' marker-end='url(#punta)'/>
+<text x='80' y='211' font-family='system-ui, Segoe UI, sans-serif' font-size='15' font-weight='600' fill='#1f4e79'>1FN · una fila por cada producto del pedido</text>
+<text x='20' y='252' font-family='system-ui, Segoe UI, sans-serif' font-size='17' font-weight='700' fill='#1f2328'>2. En 1FN: LINEAS_PEDIDO, con clave (pedido, producto)</text>
+<rect x='20' y='266' width='70' height='28' fill='#1f4e79' stroke='#fff'/>
+<text x='27' y='285' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600'>pedido</text>
+<rect x='90' y='266' width='105' height='28' fill='#1f4e79' stroke='#fff'/>
+<text x='97' y='285' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600'>fecha</text>
+<rect x='195' y='266' width='72' height='28' fill='#1f4e79' stroke='#fff'/>
+<text x='202' y='285' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600'>cliente</text>
+<rect x='267' y='266' width='100' height='28' fill='#1f4e79' stroke='#fff'/>
+<text x='274' y='285' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600'>nombre</text>
+<rect x='367' y='266' width='80' height='28' fill='#1f4e79' stroke='#fff'/>
+<text x='374' y='285' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600'>ciudad</text>
+<rect x='447' y='266' width='82' height='28' fill='#1f4e79' stroke='#fff'/>
+<text x='454' y='285' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600'>producto</text>
+<rect x='529' y='266' width='110' height='28' fill='#1f4e79' stroke='#fff'/>
+<text x='536' y='285' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600'>prod_nombre</text>
+<rect x='639' y='266' width='70' height='28' fill='#1f4e79' stroke='#fff'/>
+<text x='646' y='285' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600'>precio</text>
+<rect x='709' y='266' width='85' height='28' fill='#1f4e79' stroke='#fff'/>
+<text x='716' y='285' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600'>cantidad</text>
+<rect x='20' y='294' width='70' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='27' y='312' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>1001</text>
+<rect x='90' y='294' width='105' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='97' y='312' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>2026-09-01</text>
+<rect x='195' y='294' width='72' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='202' y='312' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>C01</text>
+<rect x='267' y='294' width='100' height='26' fill='#e4dcf5' stroke='#c9d3df'/>
+<text x='274' y='312' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>Ana López</text>
+<rect x='367' y='294' width='80' height='26' fill='#e4dcf5' stroke='#c9d3df'/>
+<text x='374' y='312' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>Sevilla</text>
+<rect x='447' y='294' width='82' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='454' y='312' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>P01</text>
+<rect x='529' y='294' width='110' height='26' fill='#fde3cf' stroke='#c9d3df'/>
+<text x='536' y='312' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>Teclado</text>
+<rect x='639' y='294' width='70' height='26' fill='#fde3cf' stroke='#c9d3df'/>
+<text x='646' y='312' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>25</text>
+<rect x='709' y='294' width='85' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='716' y='312' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>2</text>
+<rect x='20' y='320' width='70' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='27' y='338' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>1001</text>
+<rect x='90' y='320' width='105' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='97' y='338' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>2026-09-01</text>
+<rect x='195' y='320' width='72' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='202' y='338' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>C01</text>
+<rect x='267' y='320' width='100' height='26' fill='#e4dcf5' stroke='#c9d3df'/>
+<text x='274' y='338' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>Ana López</text>
+<rect x='367' y='320' width='80' height='26' fill='#e4dcf5' stroke='#c9d3df'/>
+<text x='374' y='338' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>Sevilla</text>
+<rect x='447' y='320' width='82' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='454' y='338' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>P02</text>
+<rect x='529' y='320' width='110' height='26' fill='#fde3cf' stroke='#c9d3df'/>
+<text x='536' y='338' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>Ratón</text>
+<rect x='639' y='320' width='70' height='26' fill='#fde3cf' stroke='#c9d3df'/>
+<text x='646' y='338' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>15</text>
+<rect x='709' y='320' width='85' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='716' y='338' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>1</text>
+<rect x='20' y='346' width='70' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='27' y='364' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>1002</text>
+<rect x='90' y='346' width='105' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='97' y='364' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>2026-09-02</text>
+<rect x='195' y='346' width='72' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='202' y='364' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>C02</text>
+<rect x='267' y='346' width='100' height='26' fill='#e4dcf5' stroke='#c9d3df'/>
+<text x='274' y='364' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>Luis Pérez</text>
+<rect x='367' y='346' width='80' height='26' fill='#e4dcf5' stroke='#c9d3df'/>
+<text x='374' y='364' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>Córdoba</text>
+<rect x='447' y='346' width='82' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='454' y='364' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>P02</text>
+<rect x='529' y='346' width='110' height='26' fill='#fde3cf' stroke='#c9d3df'/>
+<text x='536' y='364' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>Ratón</text>
+<rect x='639' y='346' width='70' height='26' fill='#fde3cf' stroke='#c9d3df'/>
+<text x='646' y='364' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>15</text>
+<rect x='709' y='346' width='85' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='716' y='364' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>3</text>
+<rect x='20' y='372' width='70' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='27' y='390' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>1003</text>
+<rect x='90' y='372' width='105' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='97' y='390' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>2026-09-03</text>
+<rect x='195' y='372' width='72' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='202' y='390' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>C01</text>
+<rect x='267' y='372' width='100' height='26' fill='#e4dcf5' stroke='#c9d3df'/>
+<text x='274' y='390' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>Ana López</text>
+<rect x='367' y='372' width='80' height='26' fill='#e4dcf5' stroke='#c9d3df'/>
+<text x='374' y='390' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>Sevilla</text>
+<rect x='447' y='372' width='82' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='454' y='390' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>P03</text>
+<rect x='529' y='372' width='110' height='26' fill='#fde3cf' stroke='#c9d3df'/>
+<text x='536' y='390' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>Monitor</text>
+<rect x='639' y='372' width='70' height='26' fill='#fde3cf' stroke='#c9d3df'/>
+<text x='646' y='390' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>180</text>
+<rect x='709' y='372' width='85' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='716' y='390' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328'>2</text>
+<rect x='20' y='412' width='14' height='14' fill='#fde3cf' stroke='#c9d3df'/>
+<text x='40' y='424' font-family='system-ui, Segoe UI, sans-serif' font-size='13.5' fill='#1f2328'>Dependen solo del producto (parte de la clave): dependencia parcial, incumple 2FN</text>
+<rect x='20' y='436' width='14' height='14' fill='#e4dcf5' stroke='#c9d3df'/>
+<text x='40' y='448' font-family='system-ui, Segoe UI, sans-serif' font-size='13.5' fill='#1f2328'>Dependen del cliente, que depende del pedido: dependencia transitiva, incumple 3FN</text>
+<line x1='60' y1='464' x2='60' y2='494' stroke='#1f4e79' stroke-width='2' marker-end='url(#punta)'/>
+<text x='80' y='485' font-family='system-ui, Segoe UI, sans-serif' font-size='15' font-weight='600' fill='#1f4e79'>2FN y 3FN · cada dato va a la tabla de lo que lo determina</text>
+<text x='20' y='526' font-family='system-ui, Segoe UI, sans-serif' font-size='17' font-weight='700' fill='#1f2328'>3. En 3FN: cuatro tablas unidas por claves</text>
+<rect x='20' y='542' width='225' height='28' fill='#1f4e79'/>
+<text x='132' y='561' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600' text-anchor='middle'>CLIENTES</text>
+<rect x='20' y='570' width='225' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='28' y='588' font-family='system-ui, Segoe UI, sans-serif' font-size='11' font-weight='700' fill='#2e7d32'>PK</text>
+<text x='82' y='588' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328' font-weight='700'>cliente</text>
+<rect x='20' y='596' width='225' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='82' y='614' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328' >nombre</text>
+<rect x='20' y='622' width='225' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='82' y='640' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328' >ciudad</text>
+<rect x='265' y='542' width='225' height='28' fill='#1f4e79'/>
+<text x='377' y='561' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600' text-anchor='middle'>PEDIDOS</text>
+<rect x='265' y='570' width='225' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='273' y='588' font-family='system-ui, Segoe UI, sans-serif' font-size='11' font-weight='700' fill='#2e7d32'>PK</text>
+<text x='327' y='588' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328' font-weight='700'>pedido</text>
+<rect x='265' y='596' width='225' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='327' y='614' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328' >fecha</text>
+<rect x='265' y='622' width='225' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='273' y='640' font-family='system-ui, Segoe UI, sans-serif' font-size='11' font-weight='700' fill='#2e7d32'>FK</text>
+<text x='327' y='640' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328' >cliente</text>
+<rect x='510' y='542' width='225' height='28' fill='#1f4e79'/>
+<text x='622' y='561' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600' text-anchor='middle'>DETALLE_PEDIDO</text>
+<rect x='510' y='570' width='225' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='518' y='588' font-family='system-ui, Segoe UI, sans-serif' font-size='11' font-weight='700' fill='#2e7d32'>PK FK</text>
+<text x='572' y='588' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328' font-weight='700'>pedido</text>
+<rect x='510' y='596' width='225' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='518' y='614' font-family='system-ui, Segoe UI, sans-serif' font-size='11' font-weight='700' fill='#2e7d32'>PK FK</text>
+<text x='572' y='614' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328' font-weight='700'>producto</text>
+<rect x='510' y='622' width='225' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='572' y='640' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328' >cantidad</text>
+<rect x='755' y='542' width='225' height='28' fill='#1f4e79'/>
+<text x='867' y='561' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#fff' font-weight='600' text-anchor='middle'>PRODUCTOS</text>
+<rect x='755' y='570' width='225' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='763' y='588' font-family='system-ui, Segoe UI, sans-serif' font-size='11' font-weight='700' fill='#2e7d32'>PK</text>
+<text x='817' y='588' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328' font-weight='700'>producto</text>
+<rect x='755' y='596' width='225' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='817' y='614' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328' >nombre</text>
+<rect x='755' y='622' width='225' height='26' fill='#fff' stroke='#c9d3df'/>
+<text x='817' y='640' font-family='ui-monospace, Consolas, monospace' font-size='13' fill='#1f2328' >precio</text>
+<path d='M265,635 H255 V583 H245' fill='none' stroke='#1f4e79' stroke-width='1.6' marker-end='url(#punta)'/>
+<path d='M510,583 H490' fill='none' stroke='#1f4e79' stroke-width='1.6' marker-end='url(#punta)'/>
+<path d='M735,609 H745 V583 H755' fill='none' stroke='#1f4e79' stroke-width='1.6' marker-end='url(#punta)'/>
+<text x='20' y='682' font-family='system-ui, Segoe UI, sans-serif' font-size='14' fill='#1f2328'>Cada dato se guarda una vez: si Ana cambia de ciudad se toca una fila, y un producto se da de alta sin inventar un pedido.</text>
+</svg>

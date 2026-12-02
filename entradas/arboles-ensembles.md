@@ -12,8 +12,8 @@
 | [Árboles de clasificación y regresión (CART)](https://drive.google.com/file/d/1XRIWzXaAA1HAUFZZa9Xtyt96fBxypcxS/view) | Diapositivas de apoyo (PDF, 28 págs.), de D. Gálvez Ruiz (Máster en Matemáticas, Univ. de Sevilla) |
 | [Bosques aleatorios (Random Forests)](https://drive.google.com/file/d/18oLsylrkEhzX6asHUxqTdH6yOme3JyJA/view) | Diapositivas de apoyo (PDF, 20 págs.), del mismo autor |
 | [Tareas de árboles](https://docs.google.com/document/d/1MuP_YafUFDNlEMkBqwfgWSJQuciR87KAruEAPgSAbC0/edit) | Enunciados (Google Docs): diez tareas, de un árbol base a *pipelines* con SHAP |
-| [Arboles_soluciones_actualizado.ipynb](https://colab.research.google.com/drive/1MpHiaPkGR0X1by4Q-K3rnLaeYAznca_P) | Notebook con las soluciones |
-| [pruning_ccp_alpha.ipynb](https://colab.research.google.com/drive/1L_c00q4Rq59Uc6jDfSAUSSLuMU5NiEv7) | Notebook: poda por coste-complejidad |
+| [Arboles_soluciones_actualizado.ipynb](#arboles-ensembles-soluciones) | Notebook con las soluciones |
+| [pruning_ccp_alpha.ipynb](#arboles-ensembles-poda) | Notebook: poda por coste-complejidad |
 | [Ejemplo CART](https://drive.google.com/file/d/1NLcueNjinNA1C2qoL3pClu1lgxCKKAem/view), [solapamiento](https://drive.google.com/file/d/1OnvMYPBdIaetCfrFK2icxfIQ4q8Xtvyj/view) y [SHAP](https://drive.google.com/file/d/1chWuhcWBJ-GYEutnmyGuMGEx5Q-aXUH3/view) | Scripts de ejemplo (`spambase`, datos simulados y `abalone`) |
 
 ## Ideas clave
@@ -41,6 +41,10 @@ No hay una única definición de «variable importante». Antes de leer un *rank
 | *Drop-column* | Rendimiento al quitar la variable y reentrenar | Decidir si se puede eliminar |
 
 **La MDI no tiene signo ni es un porcentaje de la predicción.** Que la edad tenga MDI 0,60 significa que acumula el 60 % de la reducción de impureza, no que explique el 60 % de la predicción ni que quitarla cueste un 60 % de precisión. Y los números de Random Forest y de XGBoost no son comparables entre sí.
+
+![Cálculo de la MDI en un corte: el nodo de 100 clientes con Gini 0,50 se divide en dos hijos y la reducción de impureza ponderada es 0,24](entradas/arboles-ensembles/mdi.png)
+
+*De las diapositivas de interpretabilidad.*
 
 **Ninguna importancia demuestra causa.** Cambiar el código postal de alguien no cambia su salario, aunque ayude a predecirlo. La pregunta causal es $E[Y \mid do(X=1)] - E[Y \mid do(X=0)]$ y necesita experimentos o métodos específicos (A/B, diferencias en diferencias, variables instrumentales, DAG).
 

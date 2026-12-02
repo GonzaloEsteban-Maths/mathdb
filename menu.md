@@ -1,22 +1,22 @@
 - [Inicio](#inicio)
 - Docencia
-  - Laner · Data Engineering 26-27
-    - Módulo 1 · Machine learning
+  - Ingeniería de datos
+    - [SQL y formas normales](#sql-formas-normales)
+    - [Modelado dimensional (Kimball)](#modelado-dimensional)
+    - Docker y Kubernetes
+    - XAI y MLOps
+  - Ciencia de datos e IA
+    - Machine learning
       - [Validación cruzada y selección de variables](#validacion-cruzada)
       - [Árboles, ensembles e interpretabilidad](#arboles-ensembles)
-    - Módulo 2 · Deep learning y CNNs
+    - Deep learning
       - [Redes neuronales supervisadas](#rna-supervisadas)
-    - Módulo 4 · IA generativa y RL
       - Transformers
+      - [Aprendizaje reforzado](#aprendizaje-reforzado)
+    - IA generativa
       - [Agentes, MCP y arneses](#agentes-mcp-arneses)
       - RAG
-      - [Aprendizaje reforzado](#aprendizaje-reforzado)
-    - Módulo 5 · XAI y MLOps
-    - Módulo 14 · Docker y Kubernetes
-  - Ironhack · Data science
-    - Sistemas de apoyo a la decisión
-      - [SQL y formas normales](#sql-formas-normales)
-      - [Modelado dimensional (Kimball)](#modelado-dimensional)
-  - Mondragon · Data skills
 - Biblioteca
+  - Simulación
+    - [Simulation Modeling and Analysis (Law)](#simulation-modeling-and-analysis)
 - Proyectos IA-ML

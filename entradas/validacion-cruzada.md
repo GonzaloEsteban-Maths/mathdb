@@ -28,6 +28,8 @@ Cómo estimar el error real de un modelo (remuestreo y validación cruzada), có
 
 $$\text{CV}_{(K)} = \frac{1}{K}\sum_{k=1}^{K} E_k$$
 
+![Validación cruzada con 5 pliegues: en cada iteración un pliegue distinto hace de test y los otros cuatro de entrenamiento](entradas/validacion-cruzada/kfold.png)
+
 Con $K$ pequeño cada modelo ve pocos datos y la estimación es pesimista (sesgo alto). Con LOO, donde $K = n$, el sesgo es casi nulo, pero los $n$ modelos son casi idénticos y sus errores están muy correlacionados (varianza alta), además de ser caro. **$K = 5$ o $10$** es el compromiso habitual. Con clases desbalanceadas, `StratifiedKFold`; en series temporales, `TimeSeriesSplit`, para no entrenar nunca con el futuro.
 
 **Selección de variables: cuatro enfoques.**
@@ -52,6 +54,8 @@ $$\min_\beta\ \text{RSS} + \lambda\,\text{Penalización}(\beta)$$
 - **Ridge**, con penalización $\lambda\sum\beta_j^2$, encoge los coeficientes sin llegar a cero; útil con multicolinealidad.
 - **Lasso**, con penalización $\lambda\sum|\beta_j|$, lleva coeficientes a cero exacto, así que selecciona variables: su región de restricción es un rombo con esquinas sobre los ejes.
 - **Elastic-Net** mezcla ambas y gestiona grupos de variables correlacionadas.
+
+![Interpretación geométrica: las curvas de nivel del error tocan primero una esquina del rombo de Lasso, sobre un eje, y un punto cualquiera del círculo de Ridge](entradas/validacion-cruzada/lasso-ridge.png)
 
 $\lambda$ se elige por validación cruzada, y hay que estandarizar antes. En `LogisticRegression` el parámetro es `C` $= 1/\lambda$: `C` pequeño regulariza mucho (más sesgo, menos varianza) y `C` grande permite sobreajustar.
 

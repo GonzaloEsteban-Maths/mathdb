@@ -13,29 +13,35 @@ foreach ($c in $nb.cells) {
   $n++
   $src = (& $txt $c.source).TrimEnd()
   if ($c.cell_type -eq 'markdown') {
-    # Imágenes incrustadas en el texto (base64): suelen ser de terceros (cursos, webs), así que no se copian.
-    $src = $src -replace '!\[[^\]]*\]\(data:image/[^)]+\)', "*(Imagen del notebook original: [verla en Colab]($Colab).)*"
+    # Imágenes del texto incrustadas (base64) o con ruta relativa al notebook: no se copian (suelen ser de terceros
+    # y las relativas no existen en la web).
+    $src = $src -replace '!\[[^\]]*\]\((?!https?:)[^)]+\)', "*(Imagen del notebook original: [verla en Colab]($Colab).)*"
     $md.Add(($src -replace '(?m)^(#{1,5}) ', '#$1 ')); continue
   }
   if ($c.cell_type -ne 'code' -or -not $src) { continue }
   $v = & $valla $src; $md.Add("$v" + "python`n$src`n$v")
-  $k = 0
+  $k = 0; $buf = @()   # salidas de texto seguidas de la misma celda: un solo bloque
+  $volcar = { if ($buf) { $t = $buf -join "`n"; $l = $t -split "`n"   # logs larguísimos: principio y final
+      if ($l.Count -gt 60) { $t = ($l[0..19] + "… ($($l.Count - 40) líneas omitidas) …" + $l[-20..-1]) -join "`n" }
+      $v = & $valla $t; $md.Add("$v" + "text`n$t`n$v") } }
   foreach ($o in @($c.outputs | Where-Object { $_ })) {
     $d = $o.data
+    $plano = if ($d) { & $txt $d.'text/plain' } else { & $txt $o.text }
     if ($d -and $d.'image/png') {
+      & $volcar; $buf = @()
       $k++; $nombre = "celda$n-$k.png"
       [IO.File]::WriteAllBytes((Join-Path $CarpetaImg $nombre), [Convert]::FromBase64String((& $txt $d.'image/png') -replace '\s'))
       $md.Add("![Salida de la celda $n]($RutaWeb/$nombre)")
-    } elseif (($d -and $d.'text/html') -or ((& $txt $o.text) + (& $txt $d.'text/plain')) -match '^Output hidden') {
+    } elseif ($plano -match '^Output hidden' -or ($d.'text/html' -and $plano -match '^\s*(<.*>)?\s*$')) {
+      # HTML sin texto equivalente (animaciones, widgets); las tablas de pandas y los resúmenes de Keras sí lo traen
+      & $volcar; $buf = @()
       $md.Add("*Salida interactiva (animación o tabla): [verla en Colab]($Colab).*")
     } elseif ($o.name -ne 'stderr') {
-      $t = if ($d) { & $txt $d.'text/plain' } else { & $txt $o.text }
-      if ($o.output_type -eq 'error') { $t = "$($o.ename): $($o.evalue)" }
+      $t = if ($o.output_type -eq 'error') { "$($o.ename): $($o.evalue)" } else { $plano }
       $t = ($t -replace '\x1b\[[0-9;?]*[A-Za-z]').TrimEnd()
-      $l = $t -split "`n"   # salidas larguísimas (logs de entrenamiento): principio y final
-      if ($l.Count -gt 60) { $t = ($l[0..19] + "… ($($l.Count - 40) líneas omitidas) …" + $l[-20..-1]) -join "`n" }
-      if ($t) { $v = & $valla $t; $md.Add("$v" + "text`n$t`n$v") }
+      if ($t) { $buf += $t }
     }
   }
+  & $volcar
 }
 [IO.File]::WriteAllText($Salida, ($md -join "`n`n") + "`n", [Text.UTF8Encoding]::new($false))

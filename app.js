@@ -1,6 +1,6 @@
 // Lógica común: menú jerárquico (menu.md), lección (entradas/<id>.md) e índice lateral.
 marked.use(markedKatex({ throwOnError: false }));
-const cargar = async ruta => marked.parse(await (await fetch(ruta)).text());
+const cargar = async ruta => marked.parse(await (await fetch(ruta, { cache: 'no-cache' })).text());
 
 // Menú: la lista anidada de menu.md; cada elemento con hijos se vuelve un <details> plegable.
 async function crearMenu() {

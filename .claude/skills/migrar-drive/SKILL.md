@@ -41,9 +41,21 @@ Formatos de enlace:
 
 Los enlaces solo funcionan para quien tenga acceso en Drive. No cambies permisos de compartir: si el usuario quiere que los visitantes los abran, que lo decida él.
 
-### Notebooks como página (solo si el usuario lo pide)
+### Un diagrama de los materiales (siempre)
 
-Un notebook del usuario se puede mostrar además como página de la web, convertido a Markdown. El `.ipynb` no se copia: solo el `.md` resultante y sus gráficas en PNG.
+Cada lección lleva al menos un diagrama sacado de los materiales del usuario (diapositivas, apuntes, enunciados): el que mejor explique la idea central. Se colocan en `entradas/<id>/` y se insertan junto a la idea que ilustran, con texto alternativo descriptivo y un pie en cursiva que diga de qué material sale. Nunca de material de terceros. Si los materiales no tienen ningún diagrama, se le dice al usuario en lugar de inventarlo.
+
+Para sacar un diagrama de un PDF (sin Python), descárgalo con `download_file_content` y usa el script de esta skill:
+
+```powershell
+& .\.claude\skills\migrar-drive\pdf2img.ps1 -Pdf '<ruta descargada>' -Pagina 3 -Salida 'entradas\<id>\diagrama.png' -Ancho 1400 -Recorte '0,0,1,0.93'
+```
+
+`-Recorte 'x,y,ancho,alto'` va en fracciones de la página: `'0,0,1,0.93'` quita el número de diapositiva de una presentación beamer; en una página vertical, renderiza primero la mitad superior para medir dónde cae el diagrama. Para elegir página conviene hacer antes una hoja de miniaturas (todas las páginas a 400 px). Usa PNG para diagramas con texto, que pesan 40-120 KB.
+
+### Notebooks como página (siempre)
+
+Cada notebook propio del usuario se muestra además como página de la web, convertido a Markdown. Se hace por defecto en cada migración; no se convierten notebooks de terceros, checkpoints ni notebooks vacíos o de prueba (`Untitled.ipynb`). El `.ipynb` no se copia: solo el `.md` resultante y sus gráficas en PNG.
 
 1. Descárgalo con `download_file_content`: el conector lo guarda en un archivo local y te da la ruta.
 2. Revisa las salidas antes de publicar: nada de datos de alumnos, rutas personales ni tokens.
@@ -89,9 +101,20 @@ Estilo:
 - Las imágenes se referencian **desde la raíz del sitio**: `entradas/<id>/archivo.gif`, no `archivo.gif`. Añade texto alternativo y, si aporta, un pie en cursiva.
 - Omite las secciones que no tengan contenido real; no rellenes.
 
+### Libros (Biblioteca)
+
+Un libro es una ficha, no una lección (modelo: `entradas/simulation-modeling-and-analysis.md`):
+
+1. Título y línea de metadatos: autor, edición, editorial, año, ISBN y `[Mi ejemplar en Drive](https://drive.google.com/file/d/<id>/view) (privado)`. Comprueba con `get_file_metadata` que el archivo sea privado (`visibility: PRIVATE`): así solo el usuario puede abrirlo. No cambies sus permisos.
+2. Portada: la primera página del PDF con `pdf2img.ps1` a 440 px en JPEG (`entradas/<id>/portada.jpg`), insertada con `<img ... width="220">`. Nunca la portada de otra edición sacada de internet.
+3. `## Resumen`, `## Ideas clave` y `## Índice`, con cada capítulo en un `<details>` plegable que lleve sus secciones resumidas en español y la página.
+4. En el menú, bajo Biblioteca, por tema.
+
+El conector no descarga archivos de más de 10 MB, y `read_file_content` solo extrae el principio de un libro largo. En ese caso, pide al usuario que deje el PDF en `privado/`, una carpeta del proyecto que está en `.gitignore` y nunca se publica. Di siempre qué parte del libro has leído y no escribas ideas clave de capítulos que no hayas leído.
+
 ## 5. Enlazarla en el menú y en la portada
 
-- En `menu.md`, sitúa la entrada en el árbol según la ruta de la carpeta en el Drive. Si ya existe el elemento en gris (sin enlace), conviértelo en `[Título](#<id>)`. Si falta la rama, créala con la misma indentación de dos espacios.
+- En `menu.md`, sitúa la entrada por **tema**, no por curso ni módulo. Docencia se divide en dos bloques: «Ingeniería de datos» (bases de datos, modelado, Big Data, DevOps, MLOps) y «Ciencia de datos e IA», que agrupa por temas (Machine learning, Deep learning, IA generativa…). Si una lección no encaja en ningún tema, crea uno nuevo. Si ya existe el elemento en gris (sin enlace), conviértelo en `[Título](#<id>)`. Si falta la rama, créala con la misma indentación de dos espacios.
 - Añádela al principio de «Últimas lecciones» en `entradas/inicio.md`, con una línea de resumen y su contexto en cursiva.
 
 No toques `app.js`, `estilo.css` ni `index.html`. Una entrada nueva es solo contenido. Si algo no se puede expresar en Markdown, coméntaselo al usuario en lugar de añadir código (principio de código mínimo).

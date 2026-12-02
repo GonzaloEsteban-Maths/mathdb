@@ -9,13 +9,13 @@ Cómo se entrena una red neuronal con TensorFlow y Keras (modelo, `compile` y `f
 | Material | Qué es |
 |---|---|
 | [RNA supervisadas: TensorFlow y Keras](https://drive.google.com/file/d/1mmy1qFPsEJslg0rIlQdW7U1Kblh2gpvj/view) | Diapositivas (PDF, 36 págs.): modelo, `compile`, `fit`, Boston Housing y afinación |
-| [RNA_Supervisadas.ipynb](https://colab.research.google.com/drive/1bMm4QZ2QY_izQA0re0TASDuqnoEIa_7q) | Notebook de la sesión 1 |
+| [RNA_Supervisadas.ipynb](#rna-supervisadas-keras) | Notebook de la sesión 1 |
 | [Ejemplo de regresión](https://drive.google.com/file/d/1VhyH7NVhw18kb4kHtzfsMGDKSh17YPiN/view) y [Keras Tuner](https://drive.google.com/file/d/1vXDo5Zcs0F_tDPMfbYNp3vWI3ZZPzAQq/view) | Scripts de ejemplo |
 | [Ejercicios de RNA supervisadas](https://drive.google.com/file/d/1supdb8B_BtyMsx7kXPg_aRLjlvUAmE34/view) | Enunciados (Word), con los datos [Student_Performance.csv](https://drive.google.com/file/d/15iUtEn_uZj3jjBuTKfO-kMAxF8pT0O9H/view) |
 | [Capas de preprocesado y *embeddings*](https://drive.google.com/file/d/1sUDTjIMajZbQnO1KPPRrZW4Td-5vo7Kr/view) | Diapositivas (PDF, 17 págs.): variables categóricas en datos tabulares |
-| [Embeddings_Tabulares.ipynb](https://colab.research.google.com/drive/1vZO4mMVpad7NzNQUxR0InzrSRVLgtY4H) | Notebook de la sesión 2 con el dataset Adult |
+| [Embeddings_Tabulares.ipynb](#rna-supervisadas-embeddings) | Notebook de la sesión 2 con el dataset Adult |
 | [Ejercicios de *embeddings* tabulares](https://drive.google.com/file/d/11bcoTSJBBkv7llcA-vv561yqGHjHMSDq/view) | Enunciados (Word) |
-| [House prices: competición de Kaggle](https://colab.research.google.com/drive/1lT-dHFp3AbgEwstwl_X9Gp85aUvfbIHK) | Notebook de práctica con datos tabulares mixtos |
+| [House prices: competición de Kaggle](#rna-supervisadas-house-prices) | Notebook de práctica con datos tabulares mixtos |
 
 ## Ideas clave
 
@@ -26,6 +26,10 @@ Cómo se entrena una red neuronal con TensorFlow y Keras (modelo, `compile` y `f
 $$w \leftarrow w - \eta\,\frac{\partial L}{\partial w}$$
 
 `fit` es solo este bucle automatizado; escrito a mano con `GradientTape` permite pérdidas propias o entrenar GAN.
+
+![Qué pasa en cada paso de entrenamiento: forward pass, pérdida, backpropagation y actualización de los pesos por el optimizador](entradas/rna-supervisadas/paso-entrenamiento.png)
+
+*De las diapositivas de la sesión 1.*
 
 **La capa de salida depende del problema.**
 
@@ -54,6 +58,10 @@ Una red solo entiende números. Hay tres formas de convertir una categoría:
 Un `Embedding(n, dim)` es una tabla con un vector de `dim` números por categoría, y esos números son pesos que se aprenden por retropropagación. Regla práctica: $\text{dim} = \min\big(50, \lfloor (n+1)/2 \rfloor\big)$.
 
 Las **capas de preprocesado** (`Normalization`, `StringLookup`, `Discretization`, `Hashing`) se ajustan con `.adapt(train)` y van dentro del modelo: al guardarlo en `.keras`, el escalado y el vocabulario viajan con él y se puede predecir con datos en bruto.
+
+![Arquitectura con una entrada por variable: las numéricas pasan por Normalization y cada categórica por StringLookup y Embedding; todo se une con Concatenate antes de las capas densas](entradas/rna-supervisadas/arquitectura-embeddings.png)
+
+*De las diapositivas de la sesión 2.*
 
 ### Resultados en el censo Adult
 

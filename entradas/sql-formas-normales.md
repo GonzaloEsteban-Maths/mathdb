@@ -36,12 +36,20 @@ De aquí salen las dudas típicas: un alias de `SELECT` no se puede usar en `WHE
 
 **Para qué sirven.** Una tabla mal diseñada provoca **anomalías**: de actualización (si Ana cambia de ciudad hay que cambiarla en todas las filas de sus pedidos), de inserción (no se puede dar de alta un producto sin inventar un pedido) y de borrado (al borrar un pedido se pierde el único dato de un cliente).
 
+![Diagrama E-R de la práctica: cliente, pedido, producto, almacén, canal, comercial y proveedor, con la relación ternaria «suministra»](entradas/sql-formas-normales/diagrama-er.png)
+
+*El negocio de la práctica de normalización. Las tres tablas de partida mezclan estas relaciones: «suministra» es ternaria y da el caso de Boyce-Codd; «está en» y «se vende por» son independientes y dan el de la 4FN.*
+
 **Vocabulario mínimo.**
 
 - **Dependencia funcional** X → Y: si dos filas coinciden en X, coinciden en Y. Es una regla de negocio, no algo que se deduzca de los datos que haya en un momento dado.
 - **Superclave**: conjunto de atributos que identifica cada fila. **Clave candidata**: superclave mínima. **Clave primaria**: la candidata elegida.
 - **Atributo primo**: el que pertenece a *alguna* clave candidata, no solo a la primaria. Hay que mirarlas todas.
 - Añadir un `id` autoincremental no normaliza nada: las dependencias entre los demás atributos siguen ahí.
+
+**Normalizar, paso a paso.** Con los datos de la práctica, de la tabla con listas en una celda a cuatro tablas en 3FN:
+
+![Normalización de REGISTRO_PEDIDOS: la tabla de partida tiene una lista de productos en una celda; en 1FN se convierte en líneas de pedido con clave pedido más producto, donde el nombre y el precio dependen solo del producto y el nombre y la ciudad dependen del cliente; en 3FN queda en CLIENTES, PEDIDOS, DETALLE_PEDIDO y PRODUCTOS unidas por claves foráneas](entradas/sql-formas-normales/normalizacion.svg)
 
 **De 1FN a 4FN.**
 

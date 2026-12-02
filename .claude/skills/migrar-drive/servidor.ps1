@@ -1,6 +1,6 @@
 ﻿# Servidor estático mínimo (no hay Python en este equipo).
 param($Raiz, $Puerto = 8000)
-$tipos = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript'; '.css'='text/css'; '.md'='text/markdown; charset=utf-8'; '.png'='image/png'; '.gif'='image/gif' }
+$tipos = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript'; '.css'='text/css'; '.md'='text/markdown; charset=utf-8'; '.png'='image/png'; '.gif'='image/gif'; '.jpg'='image/jpeg'; '.svg'='image/svg+xml' }
 $l = [Net.HttpListener]::new(); $l.Prefixes.Add("http://localhost:$Puerto/"); $l.Start()
 while ($l.IsListening) {
   $c = $l.GetContext()
