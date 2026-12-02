@@ -1,7 +1,11 @@
 - [Inicio](#inicio)
 - Docencia
   - Laner · Data Engineering 26-27
+    - Módulo 1 · Machine learning
+      - [Validación cruzada y selección de variables](#validacion-cruzada)
+      - [Árboles, ensembles e interpretabilidad](#arboles-ensembles)
     - Módulo 2 · Deep learning y CNNs
+      - [Redes neuronales supervisadas](#rna-supervisadas)
     - Módulo 4 · IA generativa y RL
       - Transformers
       - [Agentes, MCP y arneses](#agentes-mcp-arneses)

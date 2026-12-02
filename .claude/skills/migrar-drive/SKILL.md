@@ -15,6 +15,7 @@ Antes de empezar, lee `CLAUDE.md` (arquitectura y reglas) y la entrada piloto `e
 
 - Busca la carpeta por nombre con `search_files` (`mimeType = 'application/vnd.google-apps.folder'`). Si hay varias candidatas, mira su ruta (`parentId`) y elige la que encaje con lo que pidió el usuario; si sigue habiendo duda, pregúntale.
 - Recorre el contenido **nivel a nivel** con `parentId = '<id>'`. No uses `'<id>' in ancestors`: el Drive tiene entornos de Python sincronizados y devuelve cientos de carpetas basura. Ignora `.venv`, `venv`, `.git`, `__pycache__`, `node_modules`, `site-packages`, checkpoints y modelos (`.pt`, `.pth`, `.h5`, `.ckpt`).
+- `search_files` pagina los resultados aunque pidas `pageSize` 100: si la respuesta trae `nextPageToken`, pide la página siguiente. Si no, se pierden archivos (así se quedaron fuera las diapositivas de teoría de *Árboles*).
 - Para cada archivo anota: nombre, tipo, `id`, **propietario** y tamaño. El propietario decide qué se puede copiar (paso 3).
 
 ## 2. Leer y entender el material
