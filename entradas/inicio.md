@@ -4,6 +4,7 @@
 
 ## Últimas lecciones
 
+- [Métodos de Montecarlo](#calculo-numerico-montecarlo): hit and miss, transformada inversa, random walk y Montecarlo cinético, con el código ejecutado y sus gráficas. *Clases particulares · Simulación numérica*
 - [Elementos finitos (FEM)](#calculo-numerico-fem): forma débil, funciones de forma y jacobiano, y un MOSFET simulado con cuadriláteros y triángulos, con su código ejecutado. *Clases particulares · Simulación numérica*
 - [Ecuaciones diferenciales: diferencias finitas](#calculo-numerico-edos): Euler explícito e implícito y punto medio para problemas de valor inicial. *Clases particulares · Simulación numérica*
 - [Sistemas de ecuaciones lineales y no lineales](#calculo-numerico-ecuaciones): LU con pivoteo, condicionamiento, bisección y Newton-Raphson. *Clases particulares · Simulación numérica*

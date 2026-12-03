@@ -24,7 +24,7 @@
       - [Sistemas de ecuaciones](#calculo-numerico-ecuaciones)
       - [Ecuaciones diferenciales](#calculo-numerico-edos)
       - [Elementos finitos (FEM)](#calculo-numerico-fem)
-      - Montecarlo
+      - [Métodos de Montecarlo](#calculo-numerico-montecarlo)
 - Biblioteca
   - Simulación
     - [Simulation Modeling and Analysis (Law)](#simulation-modeling-and-analysis)
