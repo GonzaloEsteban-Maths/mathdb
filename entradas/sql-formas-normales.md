@@ -1,3 +1,5 @@
+<!-- etiquetas: bases de datos, SQL, modelado de datos -->
+
 # SQL y formas normales
 
 *Septiembre–noviembre 2026 · Docencia Ironhack y Laner · Bases de datos · [Carpeta de SQL](https://drive.google.com/drive/folders/1ZihJxyOhm-q8X1hx-8_HyIQdaE8B4c7g) · [Carpeta de formas normales](https://drive.google.com/drive/folders/1p7lbwJVhh0rLMiCizCYFfv6-oVdI6H5h)*

@@ -1,4 +1,5 @@
 - [Inicio](#inicio)
+- [Grafo de conocimiento](#grafo)
 - Docencia
   - Ingeniería de datos
     - [SQL y formas normales](#sql-formas-normales)

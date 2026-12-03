@@ -1,3 +1,5 @@
+<!-- etiquetas: contenedores, despliegue, MLOps -->
+
 # Docker y Docker Compose
 
 *Noviembre 2026 · Docencia Laner · Módulo 14 · [Carpeta en Drive](https://drive.google.com/drive/folders/1QUJbEaJ5GdJBs7VRdQkQaH4m0JDtchRs)*

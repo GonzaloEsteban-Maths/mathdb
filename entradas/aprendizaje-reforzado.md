@@ -1,3 +1,5 @@
+<!-- etiquetas: machine learning, deep learning, redes neuronales, aprendizaje por refuerzo -->
+
 # Aprendizaje reforzado
 
 *Noviembre 2026 · Docencia + proyecto propio · [Carpeta en Drive](https://drive.google.com/drive/folders/1VxcTzS1owZ6JMjOOQPbnz4Nbi4a2fmGr)*

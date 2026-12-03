@@ -1,3 +1,5 @@
+<!-- etiquetas: cálculo numérico, ecuaciones diferenciales, álgebra lineal -->
+
 # Elementos finitos (FEM)
 
 *Diciembre 2025 - enero 2026 · Clases particulares · Simulación numérica, tema 4 · [Carpeta en Drive](https://drive.google.com/drive/folders/1xzDlDaPG49PGqHGujJagYKoxAgxTotbz)*

@@ -1,3 +1,5 @@
+<!-- etiquetas: cálculo numérico, álgebra lineal, análisis de errores -->
+
 # Sistemas de ecuaciones lineales y no lineales
 
 *Noviembre 2025 · Clases particulares · Simulación numérica, tema 2 · [Carpeta en Drive](https://drive.google.com/drive/folders/1dMupvhLwDFZc6I2IBK9no28Vg8bCXOkR)*

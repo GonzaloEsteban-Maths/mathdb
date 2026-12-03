@@ -1,3 +1,5 @@
+<!-- etiquetas: bases de datos, modelado de datos, data warehouse -->
+
 # Modelado dimensional (Kimball)
 
 *Septiembre 2026 · Docencia Ironhack y Laner · Sistemas de apoyo a la decisión · [Carpeta en Drive](https://drive.google.com/drive/folders/1vYuMD78rQKi7VY9h8eQQDtxu2KsS9UUj)*

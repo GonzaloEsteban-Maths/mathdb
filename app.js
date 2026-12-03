@@ -1,6 +1,8 @@
 // Lógica común: menú jerárquico (menu.md), lección (entradas/<id>.md) e índice lateral.
 marked.use(markedKatex({ throwOnError: false }));
 const cargar = async ruta => marked.parse(await (await fetch(ruta, { cache: 'no-cache' })).text());
+// Etiquetas de una lección: la línea <!-- etiquetas: a, b --> del principio (marked la conserva como comentario).
+const leerEtiquetas = texto => texto.match(/<!-- etiquetas: (.*) -->/)?.[1].split(',').map(e => e.trim()) ?? [];
 
 // Menú: la lista anidada de menu.md; cada elemento con hijos se vuelve un <details> plegable.
 async function crearMenu() {
@@ -50,10 +52,37 @@ async function mostrar() {
       ruta.unshift(d.firstChild.textContent.trim());
     }
     if (ruta.length) main.insertAdjacentHTML('afterbegin', `<p class="ruta">${ruta.join(' › ')}</p>`);
+    const etiquetas = leerEtiquetas(html).map(e => `<a href="#grafo">${e}</a>`).join('');
+    if (etiquetas) main.querySelector('h1').insertAdjacentHTML('afterend', `<p class="etiquetas">${etiquetas}</p>`);
     scrollTo({ top: 0, behavior: 'instant' });
     crearIndice();
+    const grafo = main.querySelector('#grafo');
+    if (grafo) crearGrafo(grafo);
   };
   document.startViewTransition ? document.startViewTransition(pintar) : pintar();
+}
+
+// Grafo: un nodo por lección del menú, con las etiquetas de su cabecera (<!-- etiquetas: … -->);
+// dos lecciones se unen si comparten etiquetas. vis-network solo se descarga al abrir esta página.
+async function crearGrafo(div) {
+  const { Network } = await import('https://cdn.jsdelivr.net/npm/vis-network@10.1.5/standalone/esm/vis-network.min.js');
+  const lecciones = await Promise.all([...menu.querySelectorAll('a')].map(async a => {
+    const etiquetas = leerEtiquetas(await (await fetch(`entradas/${a.hash.slice(1)}.md`, { cache: 'no-cache' })).text());
+    const bloque = a.closest('details')?.firstChild.textContent.trim();
+    return { id: a.hash.slice(1), label: a.textContent, title: etiquetas.join(', '), group: bloque, etiquetas };
+  }));
+  const nodos = lecciones.filter(l => l.etiquetas.length);
+  const aristas = nodos.flatMap((a, i) => nodos.slice(i + 1).flatMap(b => {
+    const comunes = a.etiquetas.filter(e => b.etiquetas.includes(e));
+    return comunes.length ? [{ from: a.id, to: b.id, value: comunes.length, title: comunes.join(', ') }] : [];
+  }));
+  const css = v => getComputedStyle(document.body).getPropertyValue(v);
+  const red = new Network(div, { nodes: nodos, edges: aristas }, {
+    nodes: { shape: 'dot', size: 12, font: { color: css('--texto'), face: 'system-ui' } },
+    edges: { color: { color: css('--borde'), highlight: css('--acento') }, scaling: { min: 1, max: 6 }, smooth: false },
+    physics: { barnesHut: { gravitationalConstant: -5000, springLength: 160 } },
+  });
+  red.on('click', e => e.nodes.length && (location.hash = e.nodes[0]));
 }
 
 // En móvil, tocar el menú lo abre o lo cierra (salvo al plegar una carpeta).

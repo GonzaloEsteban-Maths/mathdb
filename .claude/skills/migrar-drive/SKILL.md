@@ -71,9 +71,11 @@ Los scripts `.ps1` de esta skill se guardan en UTF-8 **con BOM**: sin él, Power
 
 ## 4. Escribir la entrada
 
-Crea `entradas/<id>.md`, con `<id>` en minúsculas, sin tildes y con guiones (`aprendizaje-reforzado`, `rag`, `agentes-mcp`). Estructura:
+Crea `entradas/<id>.md`, con `<id>` en minúsculas, sin tildes y con guiones (`aprendizaje-reforzado`, `rag`, `agentes-mcp`). La primera línea son sus etiquetas para el grafo de conocimiento (`#grafo`): temas, no herramientas ni lenguajes (Python lo uniría todo con todo), y **reutiliza las que ya existen** (`grep -h "etiquetas:" entradas/*.md`) para que la lección se enlace con las demás. Estructura:
 
 ```markdown
+<!-- etiquetas: machine learning, deep learning, aprendizaje por refuerzo -->
+
 # Título
 
 *Mes Año · Contexto (p. ej. Docencia Laner · Módulo 4) · [Carpeta en Drive](https://drive.google.com/drive/folders/<id>)*

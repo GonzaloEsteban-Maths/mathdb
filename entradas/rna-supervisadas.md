@@ -1,3 +1,5 @@
+<!-- etiquetas: machine learning, deep learning, redes neuronales, aprendizaje supervisado, regularización -->
+
 # Redes neuronales supervisadas
 
 *Noviembre 2026 · Docencia Laner · Módulo 2 · [Carpeta en Drive](https://drive.google.com/drive/folders/1yWK0hsGBqF8ZAh2beF0Hdh_jorPCMbNx)*

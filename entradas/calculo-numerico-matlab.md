@@ -1,3 +1,5 @@
+<!-- etiquetas: cálculo numérico, análisis de errores -->
+
 # MATLAB para cálculo numérico
 
 *Noviembre 2025 · Clases particulares · Simulación numérica, tema 1 · [Carpeta en Drive](https://drive.google.com/drive/folders/1erH_CJ_lk_cGWVDOdCEssPzVh0QMsSyM)*

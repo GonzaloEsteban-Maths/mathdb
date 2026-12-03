@@ -1,3 +1,5 @@
+<!-- etiquetas: simulación, probabilidad, estadística -->
+
 # Simulation Modeling and Analysis
 
 *Averill M. Law · 5.ª edición · McGraw-Hill, 2015 · ISBN 978-0-07-340132-4 · [Mi ejemplar en Drive](https://drive.google.com/file/d/1yWPXbSTePh_mIlunH87gvh-X2lcI5jDF/view) (privado)*

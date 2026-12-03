@@ -1,3 +1,5 @@
+<!-- etiquetas: machine learning, aprendizaje supervisado, validación de modelos, regularización, estadística -->
+
 # Validación cruzada, selección de variables y regresión logística
 
 *Octubre 2026 · Docencia Laner · Módulo 1 · [Carpeta en Drive](https://drive.google.com/drive/folders/1oLkf0joNkV5kCkqbDp1PA5hJVbKNZxbx)*

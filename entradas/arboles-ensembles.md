@@ -1,3 +1,5 @@
+<!-- etiquetas: machine learning, aprendizaje supervisado, interpretabilidad, ensembles -->
+
 # Árboles, *ensembles* e interpretabilidad
 
 *Octubre 2026 · Docencia Laner · Módulo 1 · [Carpeta en Drive](https://drive.google.com/drive/folders/10ng5bdmx6IeS2-AYiyJ_yaCiLHaCq7K0)*

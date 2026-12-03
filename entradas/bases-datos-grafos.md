@@ -1,3 +1,5 @@
+<!-- etiquetas: bases de datos, modelado de datos, grafos -->
+
 # Bases de datos de grafos
 
 *Septiembre–noviembre 2026 · Docencia Laner (Arquitecturas de datos) e Ironhack (Sistemas de apoyo a la decisión) · Carpetas en Drive: [Laner](https://drive.google.com/drive/folders/1Ad5NstppQQRe8Fj3cSxHq8yKDktxaI1Z), [Ironhack · CRUD](https://drive.google.com/drive/folders/1JinroG2_cR4h5mrEKMdY19kNo3ssg5qB), [Ironhack · medidas](https://drive.google.com/drive/folders/1XtRkj6QIYhSQuie7ZUmPFa4-Ur4L9WRz)*

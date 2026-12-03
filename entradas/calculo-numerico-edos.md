@@ -1,3 +1,5 @@
+<!-- etiquetas: cálculo numérico, ecuaciones diferenciales -->
+
 # Ecuaciones diferenciales: diferencias finitas
 
 *Diciembre 2025 · Clases particulares · Simulación numérica, tema 3 · [Carpeta en Drive](https://drive.google.com/drive/folders/1AsXVVZNVuqTZQPgImgmiL2dDhZXc1QZf)*

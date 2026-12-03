@@ -1,3 +1,5 @@
+<!-- etiquetas: IA generativa, LLM, agentes, SQL -->
+
 # Agentes, MCP y arneses
 
 *Noviembre 2026 · Docencia Laner · Módulo 4 · [Carpeta en Drive](https://drive.google.com/drive/folders/1m68kPTsNYOCL0LExIAzutkNxoqQiyYzJ)*

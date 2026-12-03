@@ -1,3 +1,5 @@
+<!-- etiquetas: cálculo numérico, simulación, probabilidad -->
+
 # Métodos de Montecarlo
 
 *Diciembre 2025 · Clases particulares · Simulación numérica, tema 5 · [Carpeta en Drive](https://drive.google.com/drive/folders/138Np0T4yV8hMsQj-RhDL8wDnxgJ-E7O-)*

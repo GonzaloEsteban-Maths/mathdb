@@ -1,7 +1,12 @@
 /* Estructura: menú | lección | índice. Fuentes del sistema, sin descargas externas. */
-:root { --texto: #1f2328; --suave: #8b939c; --acento: #2563eb; --borde: #e5e7eb; interpolate-size: allow-keywords; }
+:root { --texto: #1f2328; --suave: #8b939c; --cabecera: #57606a; --acento: #2563eb; --borde: #e5e7eb; --fondo: #fff; --lateral: #f7f8fa; --codigo: #f3f4f6; --hover: #eceef1; --activo: #e5edff; color-scheme: light dark; interpolate-size: allow-keywords; }
+/* Modo oscuro si el navegador o el sistema lo tienen activado. Las imágenes conservan el fondo blanco (gráficas y diagramas). */
+@media (prefers-color-scheme: dark) {
+  :root { --texto: #e6edf3; --suave: #7d8590; --cabecera: #9198a1; --acento: #4493f8; --borde: #30363d; --fondo: #0d1117; --lateral: #11161d; --codigo: #1c2129; --hover: #1f2630; --activo: #1a2b47; }
+  #main img { background: #fff; }
+}
 html { scroll-behavior: smooth; }
-body { margin: 0; display: grid; grid-template-columns: 17rem minmax(0, 1fr) 15rem; min-height: 100vh; font: 16px/1.7 system-ui, sans-serif; color: var(--texto); background: #fff; }
+body { margin: 0; display: grid; grid-template-columns: 17rem minmax(0, 1fr) 15rem; min-height: 100vh; font: 16px/1.7 system-ui, sans-serif; color: var(--texto); background: var(--fondo); }
 
 /* Lección */
 #main { box-sizing: border-box; width: 100%; max-width: 48rem; margin: 0 auto; padding: 2.5rem clamp(1.25rem, 4vw, 4rem) 6rem; }
@@ -9,8 +14,8 @@ h1, h2, h3 { line-height: 1.25; letter-spacing: -.02em; }
 h1 { font-size: 2.3rem; margin: .3rem 0 1rem; }
 h2 { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); }
 a { color: var(--acento); }
-code { font: .85em ui-monospace, Consolas, monospace; background: #f3f4f6; padding: .1em .35em; border-radius: 4px; }
-pre { background: #f3f4f6; padding: .8rem 1rem; border-radius: 6px; overflow-x: auto; line-height: 1.45; }
+code { font: .85em ui-monospace, Consolas, monospace; background: var(--codigo); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--codigo); padding: .8rem 1rem; border-radius: 6px; overflow-x: auto; line-height: 1.45; }
 pre code { padding: 0; }
 /* Salidas de notebooks (bloques ```text): sin fondo y con una barra lateral, para distinguirlas del código. */
 pre:has(> .language-text) { background: none; border-left: 3px solid var(--borde); border-radius: 0; }
@@ -18,13 +23,15 @@ pre > .language-text { background: none; }
 #main img { max-width: 100%; }
 #main table { width: 100%; border-collapse: collapse; }
 #main th, #main td { padding: .5rem .65rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--borde); }
-#main th { font-size: .85rem; color: #57606a; }
+#main th { font-size: .85rem; color: var(--cabecera); }
 .katex-display { overflow-x: auto; overflow-y: hidden; }
 .ruta { color: var(--suave); font-size: .85rem; margin: 0; }
+.etiquetas { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.4rem 0 1rem; }
+.etiquetas a { font-size: .78rem; padding: .1rem .6rem; border-radius: 999px; background: var(--activo); text-decoration: none; }
 
 /* Menú y índice: fijos al hacer scroll; las transiciones de página no los animan */
 #menu, #toc { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; box-sizing: border-box; padding: 2.5rem 1.25rem; }
-#menu { view-transition-name: menu; height: 100vh; background: #f7f8fa; border-right: 1px solid var(--borde); font-size: .9rem; color: var(--suave); }
+#menu { view-transition-name: menu; height: 100vh; background: var(--lateral); border-right: 1px solid var(--borde); font-size: .9rem; color: var(--suave); }
 #toc { view-transition-name: indice; font-size: .85rem; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
 
@@ -35,8 +42,8 @@ pre > .language-text { background: none; }
 #menu li:not(:has(a, summary)) { padding: .25rem .5rem; }
 #menu summary { cursor: pointer; padding: .25rem .5rem; font-weight: 500; color: var(--texto); border-radius: 6px; }
 #menu a { display: block; padding: .25rem .5rem; color: var(--texto); text-decoration: none; border-radius: 6px; transition: background .2s, color .2s; }
-#menu a:hover, #menu summary:hover { background: #eceef1; }
-#menu a.activo { background: #e5edff; color: var(--acento); font-weight: 600; }
+#menu a:hover, #menu summary:hover { background: var(--hover); }
+#menu a.activo { background: var(--activo); color: var(--acento); font-weight: 600; }
 #menu details::details-content { block-size: 0; overflow: hidden; transition: block-size .3s ease, content-visibility .3s allow-discrete; }
 #menu details[open]::details-content { block-size: auto; }
 
@@ -55,3 +62,8 @@ pre > .language-text { background: none; }
   #menu::before { content: '☰  Menú'; display: block; padding: .8rem 0; cursor: pointer; }
   #menu.abierto { max-height: 80vh; overflow-y: auto; }
 }
+
+/* Grafo de conocimiento (vis-network, cargado solo en #grafo) */
+body:has(#grafo) #toc { display: none; }
+#main:has(#grafo) { max-width: none; grid-column: 2 / -1; }
+#grafo { height: 75vh; border: 1px solid var(--borde); border-radius: 6px; }
