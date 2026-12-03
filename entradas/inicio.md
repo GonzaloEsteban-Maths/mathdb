@@ -4,6 +4,11 @@
 
 ## Últimas lecciones
 
+- [Elementos finitos (FEM)](#calculo-numerico-fem): forma débil, funciones de forma y jacobiano, y un MOSFET simulado con cuadriláteros y triángulos, con su código ejecutado. *Clases particulares · Simulación numérica*
+- [Ecuaciones diferenciales: diferencias finitas](#calculo-numerico-edos): Euler explícito e implícito y punto medio para problemas de valor inicial. *Clases particulares · Simulación numérica*
+- [Sistemas de ecuaciones lineales y no lineales](#calculo-numerico-ecuaciones): LU con pivoteo, condicionamiento, bisección y Newton-Raphson. *Clases particulares · Simulación numérica*
+- [MATLAB para cálculo numérico](#calculo-numerico-matlab): vectores, funciones y series hasta una tolerancia. *Clases particulares · Simulación numérica*
+- [Bases de datos de grafos](#bases-datos-grafos): Neo4j y Cypher, CRUD sobre MovieLens y medidas de grafo con NetworkX y Graph Data Science. *Laner e Ironhack · Bases de datos*
 - [Docker y Docker Compose](#docker): imágenes, contenedores, volúmenes y un proyecto de Compose con dos servicios. *Laner · Módulo 14*
 - [Simulation Modeling and Analysis](#simulation-modeling-and-analysis): el manual de Law sobre simulación de eventos discretos, con su índice y las ideas clave. *Biblioteca · Simulación*
 - [Modelado dimensional (Kimball)](#modelado-dimensional): grano, dimensiones y hechos, con el caso del sector asegurador. *Ironhack y Laner · Bases de datos*

@@ -3,6 +3,7 @@
   - Ingeniería de datos
     - [SQL y formas normales](#sql-formas-normales)
     - [Modelado dimensional (Kimball)](#modelado-dimensional)
+    - [Bases de datos de grafos](#bases-datos-grafos)
     - [Docker y Docker Compose](#docker)
     - Kubernetes
     - XAI y MLOps
@@ -17,6 +18,13 @@
     - IA generativa
       - [Agentes, MCP y arneses](#agentes-mcp-arneses)
       - RAG
+  - Matemáticas
+    - Simulación numérica
+      - [MATLAB para cálculo numérico](#calculo-numerico-matlab)
+      - [Sistemas de ecuaciones](#calculo-numerico-ecuaciones)
+      - [Ecuaciones diferenciales](#calculo-numerico-edos)
+      - [Elementos finitos (FEM)](#calculo-numerico-fem)
+      - Montecarlo
 - Biblioteca
   - Simulación
     - [Simulation Modeling and Analysis (Law)](#simulation-modeling-and-analysis)
