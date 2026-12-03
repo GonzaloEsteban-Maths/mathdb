@@ -8,6 +8,7 @@ Cómo resolver numéricamente un problema de valor inicial $y' = f(t, y)$, $y(t_
 
 | Material | Qué es |
 |---|---|
+| [Enunciados del tema 3](https://drive.google.com/file/d/17KAzZvDErUg5xvJ2JuWVEezO-jsKraJ6/view) | Hoja de 5 problemas de EDOs (PDF, 3 págs.); el quinto, calentar agua con una resistencia, no está resuelto en `Ejercicios_T3.m`. Y [problemas adicionales](https://drive.google.com/file/d/18iGGxAl6km85Fm-f_PxvTH1Q61jqWjLD/view) |
 | [Apuntes de los temas 2 y 3](https://drive.google.com/file/d/1gPEDeymhSrqnpjzDtxwd00SF6nZimopu/view) | Pizarra de clase (PDF, 13 págs.; págs. 9-13 de este tema) |
 | [Ejercicios_T3.m](https://drive.google.com/file/d/11hnXMydntasmSwJ-pIrLuyTuxD1tLTZH/view) | Los cuatro problemas del tema resueltos |
 | [Funciones del tema](https://drive.google.com/drive/folders/1AsXVVZNVuqTZQPgImgmiL2dDhZXc1QZf) | `forward_euler.m`, `backward_euler_new.m`, `mid_point.m` y las versiones para sistemas `forward_euler_vec.m` y `backward_euler_vec.m` |

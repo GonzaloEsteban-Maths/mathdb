@@ -8,6 +8,7 @@ El método de elementos finitos para la ecuación de Poisson en 2D: conducción 
 
 | Material | Qué es |
 |---|---|
+| [Enunciados del tema 4](https://drive.google.com/file/d/1ZodKH6U5EzEcoyle1XCnCzAvbjoYva3l/view) | Hoja de 5 problemas de elementos finitos (PDF, versión de 2024; su numeración no coincide del todo con la de los ejercicios resueltos), y [problemas adicionales](https://drive.google.com/file/d/1cVxCKT_blUDp7iWQySYbO4TLKQf3gBxO/view) |
 | [Primera clase de FEM](https://drive.google.com/file/d/1SaHvCLSFqBp3GA7ZYBozxW-Fkt56xkzw/view) | Pizarra (PDF): formulación débil, funciones de forma y el triángulo lineal |
 | [Clase de FEM](https://drive.google.com/file/d/1voMLSrXi6cq6G_OfGpa7FmMh6qjzJPu9/view) | Pizarra (PDF): elementos 1D cuadráticos, jacobiano y los problemas 4 y 5 |
 | [Teoría y ejercicios](https://drive.google.com/drive/folders/1ccGyVpVQgm49hKXrzf_ZF7BITMunPwhK) | Diapositivas y boletines del profesor (T4.1-T4.3, problemas) |

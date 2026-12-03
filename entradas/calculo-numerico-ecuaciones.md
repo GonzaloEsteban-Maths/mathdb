@@ -8,6 +8,7 @@ Cómo resolver $A\mathbf{x} = \mathbf{b}$ con eliminación gaussiana y factoriza
 
 | Material | Qué es |
 |---|---|
+| Enunciados del tema 2 | Sistemas lineales: [problemas](https://drive.google.com/file/d/16gl6_V2eEIGt3g0eEvLl0s5ccX_wavKW/view) (existencia de solución, LU, condicionamiento) y [adicionales](https://drive.google.com/file/d/1dCUEQau8p1QzU7klYAr_djHXIsJvBdWi/view). No lineales: [problemas](https://drive.google.com/file/d/1lZWXhEvJMsFy0NVG362JhPoowF9VkJo0/view) y [adicionales](https://drive.google.com/file/d/1Fm-jJv9y7lDfI3Du5eHfbXM2NVfcy4mT/view) |
 | [Apuntes de los temas 2 y 3](https://drive.google.com/file/d/1gPEDeymhSrqnpjzDtxwd00SF6nZimopu/view) | Pizarra de clase (PDF, 13 págs.; págs. 1-8 de este tema) |
 | [Linear systems](https://drive.google.com/drive/folders/1T5BbmOvwA40i1zsmtHSvlAstB7dIv4M0) | `gauss.m`, `gauss_P.m`, sustitución hacia delante y hacia atrás, `Ejemplo_LU.m` y `Ejercicios_T2.m` |
 | [Non-linear](https://drive.google.com/drive/folders/1zXTfuuXHGX6NFyF07EQF0X0tGl5ItmGM) | `bisection.m`, `newton_raphson.m`, `newton_raphson_system.m`, `Jacobiano.m` y `Ejercicios_T2_NonLinear.m` |

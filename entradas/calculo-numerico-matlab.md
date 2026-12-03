@@ -8,6 +8,7 @@ Lo básico de MATLAB que hace falta para el resto de la asignatura: vectores y m
 
 | Material | Qué es |
 |---|---|
+| [Enunciados del tema 1](https://drive.google.com/file/d/1sF2CRO1F-Z82-Lv1D9ONrcCsG5cUiwCX/view) | Hoja de 15 problemas: expresiones, matrices, condicionales, sucesiones, series, funciones, gráficas y el método de Jacobi (PDF, 6 págs.), y [problemas adicionales](https://drive.google.com/file/d/1aQ1UerK7kJXK4JoRIm7HYOa7VUQ03nc0/view) |
 | [exercises_T1.m](https://drive.google.com/file/d/15LEHimmwFwPal5eDKWzqdZ5UHcYrOB1w/view) | Chuleta de sintaxis y ejercicios del tema: sucesiones, series de Taylor, funciones y gráficas |
 | [exercises_T1_additionals.m](https://drive.google.com/file/d/1JxZJlYukJoBOfs6ld4JilfTY-kaFGzD6/view) | Problemas adicionales: Maclaurin de $\cos^2 x$, adjuntos, trayectorias a trozos |
 | [Examen_basicos.m](https://drive.google.com/file/d/1D1ZkE88-qgtEKova2kGemXVPJVhxzuzb/view) | Ejercicios de exámenes de 2017, 2020 y 2021 resueltos |
