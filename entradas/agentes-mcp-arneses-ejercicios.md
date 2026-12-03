@@ -1,3 +1,4 @@
+<!-- notebook -->
 # Notebook: 02_ejercicios
 
 *Notebook convertido a página · [Abrir en Colab](https://colab.research.google.com/drive/1wgKOjCnFsgDY2g4lNd6kZudVEohIlj08)*

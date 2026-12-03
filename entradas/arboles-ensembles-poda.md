@@ -1,3 +1,4 @@
+<!-- notebook -->
 # Notebook: pruning_ccp_alpha
 
 *Notebook convertido a página · [Abrir en Colab](https://colab.research.google.com/drive/1L_c00q4Rq59Uc6jDfSAUSSLuMU5NiEv7)*

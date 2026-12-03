@@ -1,3 +1,4 @@
+<!-- notebook -->
 # Notebook: Embeddings_Tabulares
 
 *Notebook convertido a página · [Abrir en Colab](https://colab.research.google.com/drive/1vZO4mMVpad7NzNQUxR0InzrSRVLgtY4H)*

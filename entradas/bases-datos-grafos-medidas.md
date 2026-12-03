@@ -1,3 +1,4 @@
+<!-- notebook -->
 # Notebook: medidas_grafo.ipynb
 
 *Notebook convertido a página · [Abrir en Colab](https://colab.research.google.com/drive/11anopnhNqUWGZHSuOnjOZ3BDb2wHOc0K)*

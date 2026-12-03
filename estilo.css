@@ -1,8 +1,10 @@
 /* Estructura: menú | lección | índice. Fuentes del sistema, sin descargas externas. */
-:root { --texto: #1f2328; --suave: #8b939c; --cabecera: #57606a; --acento: #2563eb; --borde: #e5e7eb; --fondo: #fff; --lateral: #f7f8fa; --codigo: #f3f4f6; --hover: #eceef1; --activo: #e5edff; color-scheme: light dark; interpolate-size: allow-keywords; }
+:root { --texto: #1f2328; --suave: #8b939c; --cabecera: #57606a; --acento: #2563eb; --borde: #e5e7eb; --fondo: #fff; --lateral: #f7f8fa; --codigo: #f3f4f6; --hover: #eceef1; --activo: #e5edff;
+  --nb-in: #307fc1; --nb-out: #bf5b3d; --py-k: #008000; --py-s: #ba2121; --py-c: #3d7a7a; --py-n: #008000; --py-f: #0000ff; --py-d: #aa22ff; color-scheme: light dark; interpolate-size: allow-keywords; }
 /* Modo oscuro si el navegador o el sistema lo tienen activado. Las imágenes conservan el fondo blanco (gráficas y diagramas). */
 @media (prefers-color-scheme: dark) {
-  :root { --texto: #e6edf3; --suave: #7d8590; --cabecera: #9198a1; --acento: #4493f8; --borde: #30363d; --fondo: #0d1117; --lateral: #11161d; --codigo: #1c2129; --hover: #1f2630; --activo: #1a2b47; }
+  :root { --texto: #e6edf3; --suave: #7d8590; --cabecera: #9198a1; --acento: #4493f8; --borde: #30363d; --fondo: #0d1117; --lateral: #11161d; --codigo: #1c2129; --hover: #1f2630; --activo: #1a2b47;
+    --nb-in: #6fa8dc; --nb-out: #e0835e; --py-k: #c586c0; --py-s: #ce9178; --py-c: #6a9955; --py-n: #b5cea8; --py-f: #dcdcaa; --py-d: #4ec9b0; }
   #main img { background: #fff; }
 }
 html { scroll-behavior: smooth; }
@@ -18,8 +20,32 @@ code { font: .85em ui-monospace, Consolas, monospace; background: var(--codigo);
 pre { background: var(--codigo); padding: .8rem 1rem; border-radius: 6px; overflow-x: auto; line-height: 1.45; }
 pre code { padding: 0; }
 /* Salidas de notebooks (bloques ```text): sin fondo y con una barra lateral, para distinguirlas del código. */
-pre:has(> .language-text) { background: none; border-left: 3px solid var(--borde); border-radius: 0; }
-pre > .language-text { background: none; }
+pre:has(> .language-text, > .language-out) { background: none; border-left: 3px solid var(--borde); border-radius: 0; }
+pre > :is(.language-text, .language-out) { background: none; }
+/* Python coloreado (app.js): palabra clave, función del sistema, cadena, comentario, número, def/class, decorador */
+.py-k { color: var(--py-k); font-weight: 600; } .py-b { color: var(--py-k); } .py-s { color: var(--py-s); }
+.py-c { color: var(--py-c); font-style: italic; } .py-n { color: var(--py-n); } .py-f { color: var(--py-f); } .py-d { color: var(--py-d); }
+
+/* Páginas de notebook (<!-- notebook -->): como JupyterLab. Las marcas In [n]: / Out[n]: ocupan un margen
+   a la izquierda en el que se alinean también las celdas de texto; la barra superior es la línea «Abrir en Colab». */
+#main.notebook { --prompt: 5.5rem; max-width: 64rem; font-size: .95rem; line-height: 1.55; }
+.notebook li > p { margin: .15rem 0; }
+.notebook > * { margin-left: var(--prompt); }
+.notebook > p:first-child { margin: 0 0 2rem; display: flex; gap: 1rem; justify-content: space-between; padding: .35rem .75rem; font-size: .8rem; color: var(--cabecera); background: var(--lateral); border: 1px solid var(--borde); border-radius: 4px; }
+.notebook > p:first-child::after { content: 'Python 3 (ipykernel)  ○'; white-space: pre; font-style: normal; }
+.notebook h1 { font-size: 2rem; }
+.notebook h2 { border-top: 0; padding-top: 0; }
+.notebook pre { position: relative; overflow: visible; margin: .4rem 0 .4rem var(--prompt); padding: .45rem .75rem; font-size: 1rem; border-radius: 2px; }
+.notebook pre > code { display: block; overflow-x: auto; font-size: .85rem; }
+.notebook pre:has(> .language-python) { margin-top: 1.1rem; border: 1px solid var(--borde); }
+.notebook pre[data-n]::before { position: absolute; right: calc(100% + .6rem); top: calc(.45rem + 1px); font: .85rem/1.45 ui-monospace, Consolas, monospace; color: var(--nb-in); content: 'In [' attr(data-n) ']:'; }
+.notebook pre:has(> .language-out)::before { content: 'Out[' attr(data-n) ']:'; color: var(--nb-out); top: .2rem; }
+/* Celda seleccionada: barra azul en el margen al pasar el ratón */
+.notebook pre:has(> .language-python)::after { content: ''; position: absolute; left: calc(-1 * var(--prompt) - 1px); top: -1px; bottom: -1px; width: 3px; background: var(--acento); opacity: 0; transition: opacity .15s; }
+.notebook pre:has(> .language-python):hover::after { opacity: 1; }
+/* Salidas: texto plano sin recuadro, alineado con el código */
+.notebook pre:has(> .language-text, > .language-out) { border: 0; padding-top: .2rem; padding-bottom: .2rem; }
+.notebook p:has(> img) { padding-left: .75rem; }
 #main img { max-width: 100%; }
 #main table { width: 100%; border-collapse: collapse; }
 #main th, #main td { padding: .5rem .65rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--borde); }
@@ -61,6 +87,8 @@ pre > .language-text { background: none; }
   #menu { z-index: 1; height: auto; max-height: 3.2rem; overflow: hidden; padding: 0 1.25rem; border: 0; border-bottom: 1px solid var(--borde); transition: max-height .3s ease; }
   #menu::before { content: '☰  Menú'; display: block; padding: .8rem 0; cursor: pointer; }
   #menu.abierto { max-height: 80vh; overflow-y: auto; }
+  #main.notebook { --prompt: 0rem; }
+  .notebook pre[data-n]::before { position: static; display: block; }
 }
 
 /* Grafo de conocimiento (vis-network, cargado solo en #grafo) */

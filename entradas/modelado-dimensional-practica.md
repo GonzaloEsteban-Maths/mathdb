@@ -1,3 +1,4 @@
+<!-- notebook -->
 # Notebook: practica_kimball_enunciado
 
 *Notebook convertido a página · [Abrir en Colab](https://colab.research.google.com/drive/1989ZTCVdYVA58V4cInW-FzwaSBLsomKf)*

@@ -4,6 +4,22 @@ const cargar = async ruta => marked.parse(await (await fetch(ruta, { cache: 'no-
 // Etiquetas de una lección: la línea <!-- etiquetas: a, b --> del principio (marked la conserva como comentario).
 const leerEtiquetas = texto => texto.match(/<!-- etiquetas: (.*) -->/)?.[1].split(',').map(e => e.trim()) ?? [];
 
+// Python coloreado como en Jupyter: comentarios, cadenas, palabras clave, funciones del sistema, números,
+// nombres tras def/class y decoradores. Cada grupo de la expresión es una clase .py-<letra> de estilo.css.
+const PYTHON = /(#.*)|("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\b(False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)\b|\b(abs|all|any|bool|dict|enumerate|filter|float|int|isinstance|len|list|map|max|min|open|print|range|round|set|sorted|str|sum|super|tuple|type|zip)\b(?=\()|\b(\d[\d_]*\.?\d*(?:e[-+]?\d+)?)\b|(?<=\b(?:def|class) )(\w+)|(@[\w.]+)/g;
+const resaltar = code => code.innerHTML = code.textContent.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(PYTHON, (m, ...g) => `<span class="py-${'cskbnfd'[g.findIndex(x => x !== undefined)]}">${m}</span>`);
+
+// Página de un notebook (<!-- notebook -->, ipynb2md.ps1): la línea «Abrir en Colab» pasa a ser la barra
+// superior y cada celda de código recibe su número, que estilo.css muestra como In [n]: / Out[n]:.
+function pintarNotebook() {
+  const barra = main.querySelector('h1 + p');
+  if (barra) main.prepend(barra);
+  let n = 0;
+  main.querySelectorAll('pre:has(> .language-python), pre:has(> .language-out)')
+    .forEach(pre => pre.dataset.n = pre.querySelector('.language-python') ? ++n : n);
+}
+
 // Menú: la lista anidada de menu.md; cada elemento con hijos se vuelve un <details> plegable.
 async function crearMenu() {
   menu.innerHTML = await cargar('menu.md');
@@ -44,6 +60,9 @@ async function mostrar() {
   const html = await cargar(`entradas/${id}.md`);
   const pintar = () => {
     main.innerHTML = html;
+    main.querySelectorAll('code.language-python').forEach(resaltar);
+    main.classList.toggle('notebook', html.includes('<!-- notebook -->'));
+    if (main.matches('.notebook')) pintarNotebook();
     const activo = menu.querySelector(`a[href="#${id}"]`);
     menu.querySelectorAll('a').forEach(a => a.classList.toggle('activo', a === activo));
     const ruta = [];

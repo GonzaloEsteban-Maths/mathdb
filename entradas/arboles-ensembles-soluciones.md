@@ -1,3 +1,4 @@
+<!-- notebook -->
 # Notebook: Arboles_soluciones_actualizado
 
 *Notebook convertido a página · [Abrir en Colab](https://colab.research.google.com/drive/1MpHiaPkGR0X1by4Q-K3rnLaeYAznca_P)*

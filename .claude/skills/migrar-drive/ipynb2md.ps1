@@ -1,5 +1,6 @@
 ﻿# Convierte un .ipynb en Markdown para la web: celdas markdown tal cual (títulos bajados un nivel),
-# código en bloques ```python, salidas de texto en bloques ```text, PNG a archivos aparte.
+# código en bloques ```python, salidas de texto en bloques ```text (```out el valor de la última expresión),
+# PNG a archivos aparte. La línea <!-- notebook --> hace que la web lo pinte como un notebook de Jupyter.
 # Salidas HTML (animaciones, tablas interactivas) se sustituyen por una nota con enlace a Colab.
 param($Notebook, $Salida, $CarpetaImg, $RutaWeb, $Titulo, $Colab)
 $nb = [IO.File]::ReadAllText($Notebook, [Text.Encoding]::UTF8) | ConvertFrom-Json
@@ -7,7 +8,7 @@ $txt = { param($s) if ($s -is [array]) { $s -join '' } else { "$s" } }
 $valla = { param($s) if ($s -match '```') { '````' } else { '```' } }
 New-Item -ItemType Directory -Force $CarpetaImg | Out-Null
 $md = [Collections.Generic.List[string]]::new()
-$md.Add("# $Titulo`n`n*Notebook convertido a página · [Abrir en Colab]($Colab)*")
+$md.Add("<!-- notebook -->`n# $Titulo`n`n*Notebook convertido a página · [Abrir en Colab]($Colab)*")
 $n = 0
 foreach ($c in $nb.cells) {
   $n++
@@ -39,7 +40,9 @@ foreach ($c in $nb.cells) {
     } elseif ($o.name -ne 'stderr') {
       $t = if ($o.output_type -eq 'error') { "$($o.ename): $($o.evalue)" } else { $plano }
       $t = ($t -replace '\x1b\[[0-9;?]*[A-Za-z]').TrimEnd()
-      if ($t) { $buf += $t }
+      # El valor de la última expresión (execute_result) va en un bloque ```out: la web le pone «Out[n]:»
+      if ($t -and $o.output_type -eq 'execute_result') { & $volcar; $buf = @(); $v = & $valla $t; $md.Add("$v" + "out`n$t`n$v") }
+      elseif ($t) { $buf += $t }
     }
   }
   & $volcar

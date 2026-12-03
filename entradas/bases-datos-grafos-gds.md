@@ -1,3 +1,4 @@
+<!-- notebook -->
 # Notebook: Soluciones_parte_1.ipynb
 
 *Notebook convertido a página · [Abrir en Colab](https://colab.research.google.com/drive/1om-i0MzTTHEfOq_o2vdxyv9FnyuihMUC)*
