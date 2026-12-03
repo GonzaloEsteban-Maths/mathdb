@@ -1,6 +1,6 @@
 # Código MATLAB: MOSFET con elementos finitos
 
-*Trabajo entregable del [tema 4: Elementos finitos](#calculo-numerico-fem) · Autoras: Adriana García e Iratxe Fernández · [Carpeta en Drive](https://drive.google.com/drive/folders/14gPArvV3SgaXXrf2kaTd053r0CD4EK4l)*
+*Trabajo entregable del [tema 4: Elementos finitos](#calculo-numerico-fem) · [Informe](https://drive.google.com/file/d/1DYuO76CIMvSth7huRcFJLnR_QjjjzW2A/view) de Adriana García e Iratxe Fernández · [Carpeta en Drive](https://drive.google.com/drive/folders/14gPArvV3SgaXXrf2kaTd053r0CD4EK4l)*
 
 El código original del trabajo, tal como se entregó, y las gráficas que produce. El potencial y la corriente de un MOSFET simplificado se resuelven dos veces con el mismo *solver* de Poisson: con cuadriláteros bilineales (`Apartado1.m`) y con triángulos lineales (`Apartado2.m`).
 

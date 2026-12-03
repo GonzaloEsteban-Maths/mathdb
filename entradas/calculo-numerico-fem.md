@@ -13,8 +13,8 @@ El método de elementos finitos para la ecuación de Poisson en 2D: conducción 
 | [Teoría y ejercicios](https://drive.google.com/drive/folders/1ccGyVpVQgm49hKXrzf_ZF7BITMunPwhK) | Diapositivas y boletines del profesor (T4.1-T4.3, problemas) |
 | [Funciones del profesor](https://drive.google.com/drive/folders/11_zwCKUwYIGkcQmpCElqTfJlNQeLjSls) | El *solver* de calor 2D con cuadriláteros (`FEM_heat_2D_example1.m`, `..._automesh.m` y sus funciones auxiliares) |
 | [Ejercicios resueltos](https://drive.google.com/drive/folders/1xzDlDaPG49PGqHGujJagYKoxAgxTotbz) | Problemas 1 a 5 y adicionales, cada uno en su carpeta |
-| [Trabajo entregable](https://drive.google.com/drive/folders/14gPArvV3SgaXXrf2kaTd053r0CD4EK4l) | [Enunciado](https://drive.google.com/file/d/1o6dVF7cy1lTmVwzTr8Ent0osX3qoNOWV/view), [informe](https://drive.google.com/file/d/1DYuO76CIMvSth7huRcFJLnR_QjjjzW2A/view) y código para cuadrados y triángulos |
-| [Código MATLAB del MOSFET](#calculo-numerico-fem-mosfet) | El código original del trabajo, de Adriana García e Iratxe Fernández, ejecutado, con sus gráficas y el fallo encontrado |
+| [Trabajo entregable](https://drive.google.com/drive/folders/14gPArvV3SgaXXrf2kaTd053r0CD4EK4l) | [Enunciado](https://drive.google.com/file/d/1o6dVF7cy1lTmVwzTr8Ent0osX3qoNOWV/view), [informe](https://drive.google.com/file/d/1DYuO76CIMvSth7huRcFJLnR_QjjjzW2A/view) (de Adriana García e Iratxe Fernández) y código para cuadrados y triángulos |
+| [Código MATLAB del MOSFET](#calculo-numerico-fem-mosfet) | El código original del trabajo, ejecutado, con sus gráficas y el fallo encontrado |
 
 ## Ideas clave
 
