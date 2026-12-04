@@ -53,7 +53,7 @@ No hay build, lint ni tests. `fetch` no funciona con `file://`, así que hace fa
 & .\.claude\skills\migrar-drive\servidor.ps1 -Raiz (Get-Location).Path   # luego abrir http://localhost:8000/
 ```
 
-Para comprobar que una entrada se renderiza bien (fórmulas, tablas, imágenes) sin abrir el navegador, se puede hacer una captura con Chrome en modo headless y revisarla. Edge no está instalado en este equipo. El perfil aparte (`--user-data-dir`) evita chocar con el Chrome que tenga abierto el usuario, y `Start-Process -Wait` espera a que termine la captura:
+Para comprobar que una entrada se renderiza bien (fórmulas, tablas, imágenes) sin abrir el navegador, se puede hacer una captura con Chrome en modo headless y revisarla. El perfil aparte (`--user-data-dir`) evita chocar con el Chrome que tenga abierto el usuario, y `Start-Process -Wait` espera a que termine la captura:
 
 ```powershell
 Start-Process -Wait "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" '--headless=new --disable-gpu --user-data-dir="<carpeta temporal>\perfil" --window-size=1100,2600 --virtual-time-budget=8000 --screenshot="<ruta>\captura.png" http://localhost:8000/#<id>'
