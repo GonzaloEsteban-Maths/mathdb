@@ -2,16 +2,9 @@
 
 *Trabajo entregable del [tema 4: Elementos finitos](#calculo-numerico-fem) · [Informe](https://drive.google.com/file/d/1DYuO76CIMvSth7huRcFJLnR_QjjjzW2A/view) de Adriana García e Iratxe Fernández · [Carpeta en Drive](https://drive.google.com/drive/folders/14gPArvV3SgaXXrf2kaTd053r0CD4EK4l)*
 
-El código original del trabajo, tal como se entregó, y las gráficas que produce. El potencial y la corriente de un MOSFET simplificado se resuelven dos veces con el mismo *solver* de Poisson: con cuadriláteros bilineales (`Apartado1.m`) y con triángulos lineales (`Apartado2.m`).
+El código del trabajo, ejecutado en MATLAB, y las gráficas que produce. El potencial y la corriente de un MOSFET simplificado se resuelven dos veces con el mismo *solver* de Poisson: con cuadriláteros bilineales (`Apartado1.m`) y con triángulos lineales (`Apartado2.m`).
 
-Al ejecutarlo apareció un fallo en `XY_deriv_2D3N.m` que explica la diferencia del 50 % entre los dos tipos de elemento: con una sola línea corregida, los triángulos dan lo mismo que los cuadriláteros.
-
-## Cómo se ha ejecutado
-
-Con GNU Octave 11.3, sin cambiar el código salvo en dos puntos que no afectan al resultado:
-
-- En `Apartado1.m`, la matriz global se crea con `sparse(nDofsGlobal,nDofsGlobal)` en lugar de `zeros(nDofsGlobal)`. Con 24.321 nodos, la matriz densa ocupa 4,7 GB; `Apartado2.m` ya usaba `sparse`.
-- La línea `cb.Ticks=...; cb.TickLabels=...` se escribe como `set(cb,'ytick',...,'yticklabel',...)`, porque Octave no admite esa sintaxis en la barra de color.
+Al ejecutarlo apareció un fallo en `XY_deriv_2D3N.m` que explica la diferencia del 50 % entre los dos tipos de elemento: con una sola línea corregida, los triángulos dan lo mismo que los cuadriláteros. El código de esta página y el de Drive ya llevan la corrección.
 
 ## Resultados
 
@@ -44,7 +37,7 @@ así que las derivadas reales son $J^{-1}\,\partial N/\partial\xi$. `XY_deriv_2D
 xyd = invJ*nd;   % en lugar de xyd = (invJ')*nd;
 ```
 
-En los cuadriláteros de `box_mesh2D` el error contrario de `XY_deriv_2D4N.m` (que usa `invJ*nd` con el jacobiano traspuesto) no se nota, porque en elementos rectangulares alineados con los ejes $J$ es diagonal.
+`XY_deriv_2D4N.m` tenía el error contrario: `jacobian_2D4N.m` devuelve el jacobiano traspuesto y la función usaba `invJ*nd`, cuando lo correcto es `invJ'*nd`. En los cuadriláteros de `box_mesh2D` no se notaba, porque en elementos rectangulares alineados con los ejes $J$ es diagonal, pero fallaría con cualquier malla deformada. También está corregido: los cuadriláteros dan el mismo resultado que antes y, en un elemento deformado con un potencial lineal, las dos funciones devuelven ahora el gradiente exacto.
 
 ## Código de cuadriláteros (2D4N)
 
@@ -430,7 +423,6 @@ function jaco=jacobian_2D4N(xi,xnod)
 	jaco(2,2)=[0 d2_Phi1 0 d2_Phi2 0 d2_Phi3 0 d2_Phi4 ]*xnod;
 	return
 	end
-	
 ```
 
 ### natural_deriv_2D4N.m
@@ -461,16 +453,15 @@ function xyd=XY_deriv_2D4N(xi,xnod)
 J=jacobian_2D4N(xi,xnod);
 invJ=inv(J);
 nd=natural_deriv_2D4N(xi);
-xyd=invJ*nd;
+% jacobian_2D4N devuelve J traspuesto (derivadas por columnas): [dN/dx; dN/dy] = inv(J')*nd
+xyd=invJ'*nd;
 return
 end
-
-	
 ```
 
 ## Código de triángulos (2D3N)
 
-Las funciones nuevas para el triángulo lineal y el script del trabajo. `XY_deriv_2D3N.m` es la versión original, con el fallo descrito arriba.
+Las funciones nuevas para el triángulo lineal y el script del trabajo. `XY_deriv_2D3N.m` ya lleva la corrección descrita arriba.
 
 ### Apartado2.m
 
@@ -911,8 +902,9 @@ function xyd=XY_deriv_2D3N(xi,xnod)
     % 3. Derivadas naturales
     nd = natural_deriv_2D3N(xi);
     
-    % 4. Regla de la cadena: (invJ se transpone por definición algebraica FEM)
-    xyd = (invJ')*nd;
+    % 4. Regla de la cadena: [dN/dxi; dN/deta] = J*[dN/dx; dN/dy], con J por filas
+    %    (jacobian_2D3N), así que [dN/dx; dN/dy] = inv(J)*nd, sin trasponer
+    xyd = invJ*nd;
 return
 end
 ```

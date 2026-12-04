@@ -53,15 +53,15 @@ Al ejecutar el código salieron bien casi todos los problemas, y también tres f
 
 | Problema | Resultado |
 |---|---|
-| Casquete esférico | $0{,}886$ con 2000 puntos y $0{,}906$ de media en 400 ejecuciones, frente al exacto $0{,}9048$ |
-| Triángulo | $7{,}43$ con $10^4$ puntos, frente al exacto $7{,}5$ |
-| Dardos | **Fallo**: cada partida solo cuenta el último dardo, y la media sale 6,9 en lugar de 69,1 |
+| Casquete esférico | $0{,}961$ con 2000 puntos y $0{,}905$ de media en 400 ejecuciones, frente al exacto $0{,}9048$ |
+| Triángulo | $7{,}61$ con $10^4$ puntos, frente al exacto $7{,}5$ |
+| Dardos | **Fallo, ya corregido**: cada partida solo contaba el último dardo, y la media salía 6,9 en lugar de 69,1 |
 | Gato de Schrödinger, exponencial | Mediana 7702 s, vida media 11.111 s; el 5 % sigue vivo a las 9,25 h |
-| Pájaros (Gompertz) | Media y mediana 1,25 años, 13,5 % vivos a los 2 años; la PDF no es simétrica, así que no es normal |
-| Detector de partículas | **Fallo**: se aplica $\arctan(\theta/L)$ en lugar de $x = L\tan\theta$, y $P(\lvert x\rvert > 3)$ sale 0 en vez de 0,029 |
+| Pájaros (Gompertz) | Media 1,24 y mediana 1,25 años, 13,5 % vivos a los 2 años; la PDF no es simétrica, así que no es normal |
+| Detector de partículas | **Fallo, ya corregido**: se aplicaba $\arctan(\theta/L)$ en lugar de $x = L\tan\theta$, y $P(\lvert x\rvert > 3)$ salía 0 en vez de 0,029 |
 | Iones en 3D | Sin campo, RMS de 32 y 100 µm, que es $\sqrt{n}$, y con campo la deriva lleva a A a ~440 µm y a B a ~4400 µm |
-| Polimerización (KMC) | 9,3 millones de eventos en 10 minutos; se consume el 93 % del monómero |
-| Llamadas (Poisson) | **Fallo**: se cuenta la llamada que cae fuera del plazo, y la media sale 9,57 en lugar de $\lambda T = 8{,}57$ |
+| Polimerización (KMC) | 9,4 millones de eventos en 10 minutos; se consume el 94 % del monómero |
+| Llamadas (Poisson) | **Fallo, ya corregido**: se contaba la llamada que cae fuera del plazo, y la media salía 9,57 en lugar de $\lambda T = 8{,}57$ |
 
 ### Lo aprendido
 

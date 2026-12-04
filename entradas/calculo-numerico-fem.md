@@ -66,11 +66,11 @@ El enunciado pedía dos cosas:
 
 ![Potencial en color y flechas de densidad de corriente en el MOSFET, resuelto con cuadriláteros: la corriente va de la fuente al drenador por el canal n bajo el óxido](entradas/calculo-numerico-fem/mosfet/cuadrilateros.png)
 
-*Potencial y densidad de corriente con cuadriláteros. Ejecución del código original en Octave.*
+*Potencial y densidad de corriente con cuadriláteros. Ejecución del código en MATLAB.*
 
 - **Físicamente se comporta como debe.** La corriente va de la fuente (5 V) al drenador (0 V) concentrada en el canal n, mucho más conductor, y el óxido aísla la puerta.
 - **El informe concluía que los triángulos dan un 50 % menos de corriente**, y lo atribuía a que sus derivadas son constantes en cada elemento.
-- **Al ejecutar el código, la causa resultó ser otra:** un fallo de una línea en `XY_deriv_2D3N.m`, que usa la inversa traspuesta del jacobiano en lugar de la inversa. Corregido, los triángulos dan $J_x = 3{,}790 \times 10^9$ A/m² en el canal frente a $3{,}788 \times 10^9$ con cuadriláteros: un 0,06 % de diferencia. El detalle, las gráficas de las tres versiones y el código completo están en la [página del código](#calculo-numerico-fem-mosfet).
+- **Al ejecutar el código, la causa resultó ser otra:** un fallo de una línea en `XY_deriv_2D3N.m`, que usa la inversa traspuesta del jacobiano en lugar de la inversa. Corregido (también en Drive), los triángulos dan $J_x = 3{,}790 \times 10^9$ A/m² en el canal frente a $3{,}788 \times 10^9$ con cuadriláteros: un 0,06 % de diferencia. El detalle, las gráficas de las tres versiones y el código completo están en la [página del código](#calculo-numerico-fem-mosfet).
 
 ### Lo aprendido
 

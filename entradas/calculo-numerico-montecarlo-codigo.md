@@ -2,19 +2,7 @@
 
 *Código del [tema 5: Métodos de Montecarlo](#calculo-numerico-montecarlo) · [Carpeta en Drive](https://drive.google.com/drive/folders/138Np0T4yV8hMsQj-RhDL8wDnxgJ-E7O-)*
 
-Los scripts del tema tal como están en Drive, ejecutados, con las gráficas que producen y lo que salió al comprobar los resultados con los valores exactos.
-
-## Cómo se ha ejecutado
-
-Con GNU Octave 11.3. El código publicado es el original; para ejecutarlo en Octave se hicieron, solo en una copia, estos cambios, que no alteran los resultados:
-
-- `histogram` no existe en Octave: se usó un sustituto mínimo que admite el número de *bins* o los bordes, `'Normalization'` (`'pdf'` o `'cdf'`) y `'FaceColor'`.
-- `round(x, n)` con decimales se escribió `round(x*10^n)/10^n`.
-- Octave exige definir las funciones locales de un script antes de usarlas, así que se movieron al principio.
-- `Normalization="pdf"` se escribió `'Normalization','pdf'`.
-- En `KMC.m` los vectores de resultados se reservan antes del bucle. Con 9,3 millones de eventos, Octave no termina si tiene que hacerlos crecer uno a uno.
-
-Tres funciones simbólicas (`Calcular_CDF.m`, `Invertir_CDF.m`, `media_moda_mediana_teorica.m`) necesitan la Symbolic Math Toolbox y no se han ejecutado.
+Los scripts del tema, ejecutados en MATLAB, con las gráficas que producen y lo que salió al comprobar los resultados con los valores exactos. Aparecieron varios fallos (los dardos, el detector de partículas, las llamadas de Poisson y algunos detalles de las distribuciones); están corregidos en Drive y en el código de esta página, y cada uno se explica en su sección.
 
 `Ejercicios_hitandmiss.m` no dibuja nada y la figura de `KMC.m` no lleva leyenda, así que se añadieron dos scripts más, `figuras_hitandmiss.m` y `figura_kmc.m`. Sus figuras están marcadas como **añadidas** y su código va al final de cada sección.
 
@@ -22,11 +10,12 @@ Tres funciones simbólicas (`Calcular_CDF.m`, `Invertir_CDF.m`, `media_moda_medi
 
 | Problema | Resultado | Exacto |
 |---|---|---|
-| Casquete esférico, 2000 puntos | 0,886 | $\pi h^2(3r-h)/3 = 0{,}9048$ |
-| Casquete esférico, media de 400 ejecuciones de 1000 puntos | 0,906 | 0,9048 |
-| Dardos, media de una partida | **6,92** | 69,12 |
-| Dardos, moda | 0 | 60 |
-| Triángulo, 10.000 puntos | 7,43 | 7,5 |
+| Casquete esférico, 2000 puntos | 0,961 | $\pi h^2(3r-h)/3 = 0{,}9048$ |
+| Casquete esférico, media de 400 ejecuciones de 1000 puntos | 0,905 | 0,9048 |
+| Dardos, media de una partida (código original) | **6,95** | 69,12 |
+| Dardos, media de una partida (corregido) | 68,99 | 69,12 |
+| Dardos, moda (original / corregido) | 0 / 60 | 60 |
+| Triángulo, 10.000 puntos | 7,61 | 7,5 |
 
 ![Puntos dentro y fuera del casquete esférico e histograma de 400 estimaciones de su volumen, centrado en el valor exacto](entradas/calculo-numerico-montecarlo/casquete.png)
 
@@ -36,7 +25,7 @@ Tres funciones simbólicas (`Calcular_CDF.m`, `Invertir_CDF.m`, `media_moda_medi
 
 *Añadida. Dardos, 10.000 partidas en histogramas de 20 bins, como pide el enunciado. Izquierda, lo que calcula el código original; derecha, sumando las 10 tiradas.*
 
-**El fallo de los dardos.** `scores = zeros(N_dardos, 1)` está dentro del bucle de las tiradas, así que en cada tirada se borran las anteriores, y `sum(scores)` acaba sumando solo el último dardo. Basta con sacar esa línea del bucle interior. La media teórica es $10\,(100\,p_A + 20\,p_B + 10\,p_C) = 69{,}1$, con $p_B = \pi(0{,}2^2 - 0{,}05^2) = 0{,}118$, la respuesta del apartado 1. Además, el enunciado pide 10.000 partidas y el código simula $10^5$.
+**El fallo de los dardos.** `scores = zeros(N_dardos, 1)` estaba dentro del bucle de las tiradas, así que en cada tirada se borraban las anteriores, y `sum(scores)` acababa sumando solo el último dardo. Basta con sacar esa línea del bucle interior. La media teórica es $10\,(100\,p_A + 20\,p_B + 10\,p_C) = 69{,}1$, con $p_B = \pi(0{,}2^2 - 0{,}05^2) = 0{,}118$, la respuesta del apartado 1. Además, el enunciado pide 10.000 partidas y el código simulaba $10^5$. Las dos cosas están corregidas.
 
 <img src="entradas/calculo-numerico-montecarlo/triangulo.png" alt="Puntos aleatorios en el rectángulo de 4 por 5, en azul los que caen dentro del triángulo de vértices (0,0), (3,0) y (4,5)" width="420">
 
@@ -132,7 +121,7 @@ disp(volumen_promedio)
 
 clear all;
 
-N = 1e5;
+N = 1e4; % 10.000 partidas, como pide el enunciado
 N_dardos = 10;
 
 % radios
@@ -150,9 +139,11 @@ C_p = 10;
 
 for j =1:N
 
+    % Puntuaciones de las 10 tiradas de la partida (fuera del bucle de tiradas,
+    % para que cada tirada no borre las anteriores)
+    scores = zeros(N_dardos, 1);
+
     for i = 1:N_dardos
-            % Generar puntos aleatorios para las puntuaciones
-            scores = zeros(N_dardos, 1);
             
             x = -0.5 + rand(N_dardos,1); % entre -0.5 y 0.5
             y = -0.5 + rand(N_dardos,1);
@@ -248,7 +239,7 @@ histogram(V, 20, 'Normalization', 'pdf', 'FaceColor', [0.6 0.75 0.9]); hold on;
 xline(V_exacto, 'r-', 'LineWidth', 2);
 xlabel('Volumen estimado'); ylabel('Densidad'); grid on;
 title(sprintf('400 ejecuciones: media %.3f (exacto %.3f)', mean(V), V_exacto));
-printf('Casquete: exacto %.4f, media de 400 ejecuciones %.4f, desviacion %.4f\n', V_exacto, mean(V), std(V));
+fprintf('Casquete: exacto %.4f, media de 400 ejecuciones %.4f, desviacion %.4f\n', V_exacto, mean(V), std(V));
 
 %% Dardos: 10 tiradas por partida, 10.000 partidas
 N = 10000; tiradas = 10;
@@ -268,7 +259,7 @@ histogram(partida, 20, 'FaceColor', [0.6 0.75 0.9]); hold on;
 xline(esperada, 'r-', 'LineWidth', 2);
 xlabel('Puntos por partida'); ylabel('Partidas'); grid on;
 title(sprintf('Corregido: media %.1f (teórica %.1f)', mean(partida), esperada));
-printf('Dardos: P(B) = %.4f, media corregida %.2f, teorica %.2f, moda %d, original %.2f\n', ...
+fprintf('Dardos: P(B) = %.4f, media corregida %.2f, teorica %.2f, moda %d, original %.2f\n', ...
   pB, mean(partida), esperada, mode(partida), mean(solo_ultima));
 
 %% Triángulo: y <= 5x/4, y >= 5x - 15 dentro de [0,4] x [0,5]
@@ -280,11 +271,11 @@ plot(x(~dentro), y(~dentro), '.', 'Color', [0.8 0.8 0.8]);
 plot([0 3 4 0], [0 0 5 0], 'k-', 'LineWidth', 1.5);
 axis equal; axis([0 4 0 5]); xlabel('x'); ylabel('y');
 title(sprintf('Triángulo: área estimada %.2f, exacta 7.5', mean(dentro)*20));
-printf('Triangulo: %.3f\n', mean(dentro)*20);
+fprintf('Triangulo: %.3f\n', mean(dentro)*20);
 
 %% Comprobaciones teóricas de Poisson (KMC_poisson.m)
 lt = 2/7*30; k = 0:9;
-printf('Poisson: lambda*T = %.4f, P(N>9) = %.4f, P(N>8) = %.4f\n', lt, ...
+fprintf('Poisson: lambda*T = %.4f, P(N>9) = %.4f, P(N>8) = %.4f\n', lt, ...
   1 - sum(lt.^k .* exp(-lt) ./ factorial(k)), 1 - sum(lt.^k(1:9) .* exp(-lt) ./ factorial(k(1:9))));
 ```
 
@@ -294,15 +285,15 @@ printf('Poisson: lambda*T = %.4f, P(N>9) = %.4f, P(N>8) = %.4f\n', lt, ...
 
 | Pregunta | Exacto | Montecarlo |
 |---|---|---|
-| Normal: fracción en $[\mu - \sigma, \mu + \sigma]$ | 0,6827 | 0,6748 |
-| Normal: $m$ para cubrir el 99,5 % | $m = 3$ (99,73 %) | 0,9978 con $m = 3$ |
+| Normal: fracción en $[\mu - \sigma, \mu + \sigma]$, con $\mu = 0, \sigma = 1$ y con $\mu = 2, \sigma = 3$ | 0,6827 | 0,6884 y 0,6872 |
+| Normal: $m$ para cubrir el 99,5 % | $m = 3$ (99,73 %) | 0,9981 con $m = 3$ |
 | Gato: mediana | $\ln 2/\lambda = 7702$ s | |
-| Gato: vida media | $1/\lambda = 11.111$ s | 11.145 s |
-| Gato: muerto a los 1200 s / vivo a las 3600 s | 10,24 % / 72,33 % | 10,16 % / 72,47 % |
+| Gato: vida media | $1/\lambda = 11.111$ s | 11.085 s |
+| Gato: muerto a los 1200 s / vivo a las 3600 s | 10,24 % / 72,33 % | 10,21 % / 72,49 % |
 | Gato: queda vivo el 5 % | 33.286 s = 9,25 h | |
-| Pájaros: vivos a los 2 años | 13,47 % | 13,56 % |
-| Pájaros: mueren antes de 6 meses | 15,16 % | 15,10 % |
-| Pájaros: moda, media y mediana | | 1,2, 1,25 y 1,25 años |
+| Pájaros: vivos a los 2 años | 13,47 % | 13,49 % |
+| Pájaros: mueren antes de 6 meses | 15,16 % | 15,04 % |
+| Pájaros: moda, media y mediana | 1,34, 1,24 y 1,25 años | 1,3, 1,24 y 1,24 años |
 
 | PDF | CDF |
 |:---:|:---:|
@@ -314,10 +305,13 @@ printf('Poisson: lambda*T = %.4f, P(N>9) = %.4f, P(N>8) = %.4f\n', lt, ...
 
 *Pájaros: 100.000 edades generadas con la transformada inversa $X = \ln[(k - \ln(1-U))/k]/b$, comparadas con la PDF y la CDF teóricas.*
 
-**Dos detalles del código.**
+La moda exacta es el máximo de la PDF, $x = \ln(1/k)/b = 1{,}34$; la simulada se lee sobre edades redondeadas a 0,1 años.
 
-- El segundo caso de la normal genera `log(A + B*randn(N,1))`. El logaritmo ya no es normal y da números complejos para los valores negativos, así que el 0,69 que sale no demuestra nada; bastaba con `A + B*randn(N,1)`.
-- Las funciones simbólicas usan la exponencial como ejemplo, pero `Invertir_CDF.m` y `media_moda_mediana_teorica.m` le pasan la PDF $\lambda e^{-\lambda x}$ donde esperan la CDF $1 - e^{-\lambda x}$.
+**Correcciones.**
+
+- El segundo caso de la normal generaba `log(A + B*randn(N,1))`. El logaritmo ya no es normal y da números complejos para los valores negativos, así que el 0,69 que salía no demostraba nada. Ahora es `A + B*randn(N,1)`.
+- El `fprintf` de los pájaros vivos tras 2 años tenía dos formatos y un solo valor, así que la línea salía cortada y pegada a la siguiente. Ahora recibe `p_vivo, p_vivo*100`.
+- Las funciones simbólicas usan la exponencial como ejemplo, pero `Invertir_CDF.m` y `media_moda_mediana_teorica.m` le pasaban la PDF $\lambda e^{-\lambda x}$ donde esperaban la CDF. Ahora `Invertir_CDF.m` parte de $1 - e^{-\lambda x}$ y devuelve $-\ln(1-u)/\lambda$, y `media_moda_mediana_teorica.m` declara la función como PDF y da media $1/\lambda$, mediana $\ln 2/\lambda$ y moda 0. `Calcular_CDF.m` ya estaba bien: integra la PDF y da $1 - e^{-\lambda x}$.
 
 ### Código
 
@@ -353,7 +347,7 @@ disp(['Proporción de números dentro del intervalo: ', num2str(proportionInside
 N = 10000;
 A = 2;
 B = 3;
-randomNumbers = log(A + B * randn(N, 1)); % Generating 1000 random numbers
+randomNumbers = A + B * randn(N, 1); % normal de media A y desviación B (sin log)
 
 % aplicamos montecarlo para ver que el 68% esta entre [A-B, A+B]
 
@@ -603,7 +597,7 @@ fprintf('(b) Fracción viva tras 2 años: %.4f (%.2f%%)\n', ...
 % empirico
 vivos = sum(X_birds>2);
 p_vivo =vivos/N;
-fprintf('(b) Fracción viva tras 2 años empirico: %.4f (%.2f%%)\n', p_vivo)
+fprintf('(b) Fracción viva tras 2 años empirico: %.4f (%.2f%%)\n', p_vivo, p_vivo*100)
 
 % (c) Esperanza de vida (Media) y Mediana
 % Media: Usamos los datos pero podemos usar la integral tambien
@@ -631,8 +625,6 @@ fprintf('(d) Probabilidad de muerte antes de 6 meses empirico: %.4f (%.2f%%)\n',
 % 
 % Si me preguntan por la distribucion de la media, en este caso sí sigue una
 % normal por el teorema central del límite, recordadlo
-
-
 ```
 
 #### Calcular_CDF.m
@@ -669,8 +661,8 @@ syms lambda x
 assume(lambda > 0); % Asumimos lambda positivo
 assume(x >= 0);     % El dominio de la exponencial es x >= 0
 
-% 2.Definimos cdf
-cdf_sym = lambda * exp(-lambda * x);
+% 2.Definimos cdf (la de la exponencial; lambda*exp(-lambda*x) es su PDF)
+cdf_sym = 1 - exp(-lambda * x);
 
 disp('La CDF original');
 disp(cdf_sym)
@@ -688,7 +680,6 @@ inv_cdf_final = subs(inv_cdf_raw, x, u);
 disp('La CDF Inversa');
 
 disp(inv_cdf_final)
-
 ```
 
 #### media_moda_mediana_teorica.m
@@ -706,7 +697,7 @@ syms x lambda real
 
 % Tu función (Ejemplo Exponencial)
 funcion_input = lambda * exp(-lambda * x); 
-tipo_input = 'cdf'; %decir si es cdf o pdf
+tipo_input = 'pdf'; %decir si es cdf o pdf (lambda*exp(-lambda*x) es la PDF)
 dominio = [0, Inf]; % de las x's
 
 % Le decimos a Matlab que lambda es positivo y x es tiempo positivo
@@ -760,15 +751,17 @@ pretty(candidatos)
 
 `Ejercicio_particulas.m` es un borrador del problema 1 de la página 4 del enunciado. Una fuente emite partículas con ángulo uniforme $\theta \in [-0{,}45\pi, 0{,}45\pi]$ hacia un detector recto a $L = 0{,}6$ m, y se pide la distribución de la posición $x$ en el detector.
 
-| Ángulo de emisión | Transformación del código |
+| Ángulo de emisión | Posición en el detector |
 |:---:|:---:|
-| ![Histograma plano de 10 millones de ángulos uniformes](entradas/calculo-numerico-montecarlo/detector-angulo.png) | ![Histograma en forma de U del arcotangente del ángulo entre L](entradas/calculo-numerico-montecarlo/detector-x.png) |
+| ![Histograma plano de 10 millones de ángulos uniformes en 100 bins](entradas/calculo-numerico-montecarlo/detector-angulo.png) | ![Histograma normalizado de la posición en el detector: un pico en 0 con colas que llegan hasta más o menos 3,8](entradas/calculo-numerico-montecarlo/detector-x.png) |
 
-**El fallo.** Por la geometría, $\tan\theta = x/L$, es decir, $x = L\tan\theta$. El código aplica `atan(muestra/L)`, la transformación inversa, y obtiene la distribución en U de la derecha, acotada en $\lvert x\rvert < 1{,}17$. Por eso `prob_mayor_3` sale 0. Con la transformación correcta, la densidad es una Cauchy truncada,
+**El fallo.** Por la geometría, $\tan\theta = x/L$, es decir, $x = L\tan\theta$. El código aplicaba `atan(muestra/L)`, la transformación inversa, y obtenía una distribución en U acotada en $\lvert x\rvert < 1{,}17$; además, el apartado 3 contaba sobre los ángulos (`muestra`) y no sobre las posiciones, así que `prob_mayor_3` salía 0. Con la transformación correcta, la densidad es una Cauchy truncada,
 
 $$f(x) = \frac{1}{0{,}9\pi}\,\frac{L}{L^2 + x^2}, \qquad \lvert x\rvert \le L\tan(0{,}45\pi) = 3{,}79,$$
 
-y las probabilidades del apartado 3 son $P(\lvert x\rvert < 1) = 0{,}729$ y $P(\lvert x\rvert > 3) = 0{,}029$, tanto exactas como con $10^7$ partículas. La segunda parte del script, el problema 3 del enunciado, usa $\alpha = 2$, $\beta = 3$ y $c = 1$ en lugar de los pedidos, que son $c = 6$, $\alpha = 10$ y $\beta = 5$.
+y las probabilidades del apartado 3 son $P(\lvert x\rvert < 1) = 0{,}729$ y $P(\lvert x\rvert > 3) = 0{,}029$, tanto exactas como con $10^7$ partículas (0,7289 y 0,0285). El apartado 5 integraba `atan(x/L)` en lugar de esta PDF; ahora la integral entre −1 y 1 da 0,7288, la misma probabilidad.
+
+La segunda parte del script, el problema 3 del enunciado, usaba $\alpha = 2$, $\beta = 3$ y $c = 1$ en lugar de los pedidos, $c = 6$, $\alpha = 10$ y $\beta = 5$. Para el valor que supera al 80 % de la población sumaba la PDF sin multiplicar por el paso, lo que no es una probabilidad; ahora usa la CDF y da $x = 8{,}2$ (exacto, $c\,(0{,}8^{-1/\beta} - 1)^{-1/\alpha} = 8{,}17$). También se dibuja en una figura propia, porque antes sobrescribía la de la PDF del detector, y el histograma de ángulos usa los 100 bins que pide el enunciado.
 
 ### Código
 
@@ -779,12 +772,13 @@ y las probabilidades del apartado 3 son $P(\lvert x\rvert < 1) = 0{,}729$ y $P(\
 
 muestra = -0.45 * pi + (0.9*pi)*rand(1e7,1);
 
-hist(muestra)
+hist(muestra, 100) % el enunciado pide 100 bins
 
 % apartado 2
 L = 0.6;
 
-sensor_muestra = atan(muestra/L);
+% Por la geometría, tan(theta) = x/L, así que x = L*tan(theta)
+sensor_muestra = L*tan(muestra);
 
 figure(2)
 histogram(sensor_muestra, 100, 'Normalization', 'pdf', 'FaceColor', [0.7 0.7 0.9]);
@@ -794,17 +788,21 @@ histogram(sensor_muestra,100,'Normalization','cdf')
 
 % apartado 3
 
-mayor_que_3 = abs(muestra)>3;
+mayor_que_3 = abs(sensor_muestra)>3;
 
 prob_mayor_3 = sum(mayor_que_3/1e7)
 
 
-menor_que_1 = abs(muestra)<1;
+menor_que_1 = abs(sensor_muestra)<1;
+
+prob_menor_1 = sum(menor_que_1)/1e7
 
 
-% apartado 5
-pdf_x = @(x) atan(x/L);
-x = -1:0.1:1;
+% apartado 4 y 5
+% PDF(theta) = 1/(0.9*pi) en [-0.45*pi, 0.45*pi]. Con x = L*tan(theta),
+% PDF(x) = PDF(theta)*dtheta/dx = (1/(0.9*pi)) * L/(L^2 + x^2), |x| <= L*tan(0.45*pi)
+pdf_x = @(x) L ./ (0.9*pi*(L^2 + x.^2));
+x = -1:0.01:1;
 figure(4);
 plot(x,pdf_x(x))
 
@@ -817,9 +815,10 @@ disp(integral_pdf)
 
 
 %% Ejercicio 3
-a = 2;
-b = 3;
-c = 1;
+% Parámetros del enunciado
+c = 6;
+a = 10;
+b = 5;
 cdf = @(x) (1+(x/c)^(-a))^(-b);
 
 pdf = @(x) (a*b)/(c*(1/(x/c).^a + 1).^(b + 1).*(x/c)^(a + 1));
@@ -832,6 +831,7 @@ for i =1:length(x)
     valores(i) = pdf(x(i));
 end
 
+figure(5)
 plot(x,valores)
 
 
@@ -841,7 +841,9 @@ while  int <0.8
 
 i = i +1;
 
-int = sum(valores(1:i));
+% Probabilidad acumulada hasta x(i): se usa la CDF (sumar la PDF
+% sin multiplicar por el paso 0.1 no da una probabilidad)
+int = cdf(x(i));
 
 end
 
@@ -859,7 +861,7 @@ disp(x(i))
 |:---:|:---:|
 | ![Perfil de energía: meseta de 0,5 eV entre -5 y 5 con rampas hasta -7 y 7](entradas/calculo-numerico-montecarlo/energia.png) | ![Histograma de posiciones finales: parte de las partículas siguen en la meseta y el resto ha caído fuera de las rampas](entradas/calculo-numerico-montecarlo/particulas-final.png) |
 
-*Media −0,11, moda −7,32 y energía total 634 eV: unas 1270 partículas, la cuarta parte, siguen en la meseta. Las que bajan por una rampa ya no pueden volver a subir, así que para ellas el borde en $\pm 7$ hace de pared: se acumulan junto a él mientras se difunden hacia fuera. Con tres grupos, la media (próxima a 0 por simetría) no describe la distribución, y la moda sobre valores redondeados a 0,01 depende mucho del azar; es más fiable leerla en el histograma.*
+*Media 0,006, moda −7,56 y energía total 653 eV: unas 1300 partículas, la cuarta parte, siguen en la meseta. Las que bajan por una rampa ya no pueden volver a subir, así que para ellas el borde en $\pm 7$ hace de pared: se acumulan junto a él mientras se difunden hacia fuera. Con tres grupos, la media (próxima a 0 por simetría) no describe la distribución, y la moda sobre valores redondeados a 0,01 depende mucho del azar; es más fiable leerla en el histograma.*
 
 ### Difusión de iones en 3D
 
@@ -1167,9 +1169,9 @@ end
 
 *La figura del script tal cual: sin leyenda, y con `ylim([0 500])` el monómero queda fuera de la escala.*
 
-![Dos paneles: el monómero baja de 10 millones a unos 0,7 millones en 600 s; el iniciador se agota en un minuto, las cadenas abiertas suben hasta unas 340 y luego bajan mientras crece el polímero cerrado](entradas/calculo-numerico-montecarlo/kmc.png)
+![Dos paneles: el monómero baja de 10 millones a unos 0,6 millones en 600 s; el iniciador se agota en un minuto, las cadenas abiertas suben hasta unas 330 y luego bajan mientras crece el polímero cerrado](entradas/calculo-numerico-montecarlo/kmc.png)
 
-*Añadida, con el mismo algoritmo y un estado guardado cada 1000 eventos. En 10 minutos hay 9,3 millones de eventos y se consume el 93 % del monómero. El iniciador se agota en menos de un minuto; las cadenas abiertas $IM$ llegan a unas 340 y después se van cerrando en polímero $IMMI$ (162 al final).*
+*Añadida, con el mismo algoritmo y un estado guardado cada 1000 eventos. En 10 minutos hay 9,4 millones de eventos y se consume el 94 % del monómero. El iniciador se agota en poco más de un minuto; las cadenas abiertas $IM$ llegan a unas 330 y después se van cerrando en polímero $IMMI$ (164 al final).*
 
 Casi todos los eventos son la reacción de propagación $IM + M \to IM$, porque su tasa $k_p\,n_{IM}\,n_M$ multiplica por $10^7$ moléculas de monómero.
 
@@ -1181,15 +1183,15 @@ Una familia recibe de media 2 llamadas de *spam* por semana, es decir, $\lambda 
 |:---:|:---:|
 | ![Llamadas acumuladas de una familia durante 30 días](entradas/calculo-numerico-montecarlo/poisson-trayectoria.png) | ![Histograma del número de llamadas frente a la Poisson teórica](entradas/calculo-numerico-montecarlo/poisson-histograma.png) |
 
-| Resultado | Código | Correcto |
-|---|---|---|
-| Media | 9,57 | $\lambda T = 8{,}57$ |
-| Moda | 9 | 8 |
-| $P(\text{más de 9 llamadas})$ | 0,485 | 0,356 |
+| Resultado | Código original | Corregido | Exacto |
+|---|---|---|---|
+| Media | 9,568 | 8,568 | $\lambda T = 8{,}571$ |
+| Moda | 9 | 8 | 8 |
+| $P(\text{más de 9 llamadas})$ | 0,485 | 0,357 | 0,356 |
 
-**El fallo.** El bucle `while t < T` suma la llamada antes de comprobar si ha caído dentro del plazo, así que cuenta siempre una de más: la que llega después del día 30. El propio enunciado lo avisa y pide envolver el evento en `if t < T`. El 0,485 coincide con $P(N > 8)$ de la Poisson, que vale 0,487.
+**El fallo.** El bucle `while t < T` sumaba la llamada antes de comprobar si había caído dentro del plazo, así que contaba siempre una de más: la que llega después del día 30. Con la misma semilla, el código original da exactamente una llamada más por familia que el corregido. El propio enunciado lo avisa y pide envolver el evento en `if t < T`, que es la corrección. El 0,485 coincidía con $P(N > 8)$ de la Poisson, que vale 0,487.
 
-En el histograma el fallo no se ve porque hay otro que lo compensa: `plot(prob_vector)` dibuja $P(N = k)$ en la posición $k + 1$, porque MATLAB indexa desde 1, y la curva teórica se desplaza a la derecha lo mismo que la simulación. Con `plot(0:25, prob_vector)` y el `if` dentro del bucle, las dos quedan en su sitio.
+En el histograma el fallo no se veía porque había otro que lo compensaba: `plot(prob_vector)` dibujaba $P(N = k)$ en la posición $k + 1$, porque MATLAB indexa desde 1, y la curva teórica se desplazaba a la derecha lo mismo que la simulación. Ahora la curva se dibuja con `plot(0:25, prob_vector)` y el histograma usa los bordes `-0.5:1:25.5`, para que cada barra quede centrada en su número de llamadas.
 
 ### Código
 
@@ -1290,15 +1292,15 @@ H = zeros(12000, 6); H(1,:) = [0 n_I2 n_I n_M n_IM n_IMMI];
 while (t < T) && (n_M > 0)
   a = k_I2*n_I2; b = k_i*n_I*n_M; c = k_p*n_IM*n_M; e = k_e*n_IM^2; R = a + b + c + e;
   t = t - log(rand)/R; s = rand*R;
-  if s < a, n_I2 -= 1; n_I += 2;
-  elseif s < a + b, n_I -= 1; n_M -= 1; n_IM += 1;
-  elseif s < a + b + c, n_M -= 1;
-  else, n_IM -= 2; n_IMMI += 1;
+  if s < a, n_I2 = n_I2 - 1; n_I = n_I + 2;
+  elseif s < a + b, n_I = n_I - 1; n_M = n_M - 1; n_IM = n_IM + 1;
+  elseif s < a + b + c, n_M = n_M - 1;
+  else, n_IM = n_IM - 2; n_IMMI = n_IMMI + 1;
   end
-  k += 1;
-  if mod(k, 1000) == 0, j += 1; H(j,:) = [t n_I2 n_I n_M n_IM n_IMMI]; end
+  k = k + 1;
+  if mod(k, 1000) == 0, j = j + 1; H(j,:) = [t n_I2 n_I n_M n_IM n_IMMI]; end
 end
-j += 1; H(j,:) = [t n_I2 n_I n_M n_IM n_IMMI]; H = H(1:j,:);
+j = j + 1; H(j,:) = [t n_I2 n_I n_M n_IM n_IMMI]; H = H(1:j,:);
 
 figure('Color', 'w', 'Position', [0 0 1100 430]);
 subplot(1,2,1);
@@ -1307,8 +1309,8 @@ xlabel('Tiempo (s)'); ylabel('Moléculas (millones)'); title('Monómero M');
 subplot(1,2,2);
 plot(H(:,1), H(:,2), H(:,1), H(:,3), H(:,1), H(:,5), H(:,1), H(:,6), 'LineWidth', 1.5); grid on;
 xlabel('Tiempo (s)'); ylabel('Moléculas'); title('Resto de especies');
-legend('I_2', 'I', 'IM (cadenas abiertas)', 'IMMI (polímero)', 'Location', 'East');
-printf('KMC: %d eventos, M final %d (%.1f %% consumido), IM %d, IMMI %d\n', k, n_M, 100*(1 - n_M/1e7), n_IM, n_IMMI);
+legend('I_2', 'I', 'IM (cadenas abiertas)', 'IMMI (polímero)', 'Location', 'NorthEast');
+fprintf('KMC: %d eventos, M final %d (%.1f %% consumido), IM %d, IMMI %d\n', k, n_M, 100*(1 - n_M/1e7), n_IM, n_IMMI);
 ```
 
 #### KMC_poisson.m
@@ -1329,10 +1331,12 @@ k = 1;
 while t<T
 
     t = t-log(rand)/lambda;
-    llamadas = llamadas + 1;
-    t_vector(k) = t;
-    llamadas_vector(k) = llamadas;
-    k = k+1;
+    if t < T % solo cuenta las llamadas que llegan dentro del plazo
+        llamadas = llamadas + 1;
+        t_vector(k) = t;
+        llamadas_vector(k) = llamadas;
+        k = k+1;
+    end
 
 end
 
@@ -1352,8 +1356,10 @@ for i = 1:n_familias
     while t<T
     
         t = t-log(rand)/lambda;
-        llamadas = llamadas + 1;
-        k = k+1;
+        if t < T % solo cuenta las llamadas que llegan dentro del plazo
+            llamadas = llamadas + 1;
+            k = k+1;
+        end
     
     end
     total_llamadas(i) = llamadas;
@@ -1382,7 +1388,8 @@ end
 %% Apartado d)
 
 figure;
-histogram(total_llamadas,0:25,Normalization="pdf")
+% bins centrados en los enteros, y P(N = k) dibujada en k (prob_vector(k+1))
+histogram(total_llamadas,-0.5:1:25.5,Normalization="pdf")
 hold on;
-plot(prob_vector)
+plot(0:25,prob_vector)
 ```
