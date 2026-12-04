@@ -29,6 +29,8 @@
       - [Distribuciones de probabilidad](#distribuciones-probabilidad)
       - [Métodos de Montecarlo](#calculo-numerico-montecarlo)
 - Biblioteca
+  - Machine learning
+    - [An Introduction to Statistical Learning (Python)](#an-introduction-to-statistical-learning)
   - Simulación
     - [Simulation Modeling and Analysis (Law)](#simulation-modeling-and-analysis)
 - Proyectos IA-ML
