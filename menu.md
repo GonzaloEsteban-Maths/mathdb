@@ -14,6 +14,7 @@
       - [Árboles, ensembles e interpretabilidad](#arboles-ensembles)
     - Deep learning
       - [Redes neuronales supervisadas](#rna-supervisadas)
+      - [RNA no supervisadas (SOM)](#rna-no-supervisadas)
       - Transformers
       - [Aprendizaje reforzado](#aprendizaje-reforzado)
     - IA generativa

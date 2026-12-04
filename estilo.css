@@ -95,3 +95,8 @@ pre > :is(.language-text, .language-out) { background: none; }
 body:has(#grafo) #toc { display: none; }
 #main:has(#grafo) { max-width: none; grid-column: 2 / -1; }
 #grafo { height: 75vh; border: 1px solid var(--borde); border-radius: 6px; }
+
+/* Visualizaciones interactivas (data-modulo), p. ej. CartPole */
+.cartpole canvas { display: block; width: 100%; background: var(--lateral); border: 1px solid var(--borde); border-radius: 6px; }
+.cartpole p { font-size: .85rem; color: var(--cabecera); margin: .4rem 0; }
+.cartpole input { vertical-align: middle; }

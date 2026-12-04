@@ -77,6 +77,8 @@ async function mostrar() {
     crearIndice();
     const grafo = main.querySelector('#grafo');
     if (grafo) crearGrafo(grafo);
+    // Visualizaciones interactivas: <div data-modulo="entradas/<id>/x.js"> carga ese módulo y le pasa el div.
+    main.querySelectorAll('[data-modulo]').forEach(async div => (await import(`./${div.dataset.modulo}`)).default(div));
   };
   document.startViewTransition ? document.startViewTransition(pintar) : pintar();
 }

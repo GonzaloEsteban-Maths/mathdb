@@ -26,6 +26,10 @@ $$Q(s,a) \leftarrow Q(s,a) + \alpha\big[r + \gamma \max_{a'} Q(s',a') - Q(s,a)\b
 
 La recompensa se propaga hacia atrás episodio a episodio (*bootstrapping*). La política ε-greedy equilibra explorar y explotar.
 
+<div data-modulo="entradas/aprendizaje-reforzado/cartpole.js"></div>
+
+*Q-Learning tabular en CartPole, entrenado en tu navegador al abrir la página, como en el [notebook de clase](#aprendizaje-reforzado-notebook): 10 bins por variable, α = 0,1, γ = 0,99. Cambia los episodios y reentrena para ver cómo mejora.*
+
 **DQN.** Cuando hay demasiados estados para una tabla, una red neuronal $Q(s,a;\theta)$ la sustituye. Dos trucos la estabilizan:
 
 - **Red objetivo** $\theta^-$: una copia congelada que calcula el objetivo $y = r + \gamma(1-d)\max_{a'} Q(s',a';\theta^-)$, para que no se mueva en cada paso.

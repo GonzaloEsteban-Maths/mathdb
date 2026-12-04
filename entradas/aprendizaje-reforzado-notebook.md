@@ -768,7 +768,9 @@ HTML(anim.to_jshtml())
 El poste se ha caído en el paso 270
 ```
 
-*Salida interactiva (animación o tabla): [verla en Colab](https://colab.research.google.com/drive/1PsupPpWLHuktMFIERlE_doQg91EYleOt).*
+<div data-modulo="entradas/aprendizaje-reforzado/cartpole.js"></div>
+
+*Salida reproducida en el navegador: la misma física de `CartPole-v1` y el mismo Q-Learning de la celda anterior (10 bins por variable, α = 0,1, γ = 0,99, −100 al caer), entrenado al abrir la página; cada entrenamiento sale distinto. Las marcas de la vía son las fronteras de los bins de posición. La animación original está en [Colab](https://colab.research.google.com/drive/1PsupPpWLHuktMFIERlE_doQg91EYleOt).*
 
 #### Diferencias principales con CartPole-v1
 
