@@ -18,7 +18,7 @@ Tres archivos de código: `index.html` (solo carga librerías y define `#menu`, 
 - Modo oscuro: todos los colores son variables de `:root` y `@media (prefers-color-scheme: dark)` las redefine. No escribir colores fijos fuera de ahí. Las imágenes mantienen fondo blanco.
 - Los enlaces del índice no usan `href="#..."` sino `scrollIntoView`, porque el hash está reservado para elegir la lección.
 - `estilo.css` define la rejilla menú | lección | índice, las partes fijas al hacer scroll y el despliegue animado de `<details>`. Por debajo de 1100 px se oculta el índice. Por debajo de 700 px el menú pasa a ser una barra fija «☰ Menú» que `app.js` abre y cierra con la clase `.abierto` (tocar una carpeta no la cierra). Las animaciones (`::details-content`, `interpolate-size`, View Transitions) solo funcionan en Chromium; en otros navegadores la web funciona sin ellas.
-- Para comprobar cambios con capturas headless de Edge, cargar la página dentro de un `<iframe>` en una página temporal: Edge headless no baja de ~500 px de ancho y, dentro de iframes, las animaciones CSS no avanzan, así que conviene desactivarlas en la prueba. Si la lección sale en blanco o desvaída, es la View Transition congelada: copiar `index.html` a una página temporal con `<script>document.startViewTransition = null</script>` antes de `app.js`. Borrar la página temporal al terminar.
+- Para comprobar cambios con capturas headless de Chrome, cargar la página dentro de un `<iframe>` en una página temporal: el modo headless no baja de ~500 px de ancho y, dentro de iframes, las animaciones CSS no avanzan, así que conviene desactivarlas en la prueba. Si la lección sale en blanco o desvaída, es la View Transition congelada: copiar `index.html` a una página temporal con `<script>document.startViewTransition = null</script>` antes de `app.js`. Borrar la página temporal al terminar.
 - En `menu.md`, un elemento con enlace (`[Título](#id)`) es una lección, y uno sin enlace es una carpeta o una lección pendiente, que se muestra en gris. El menú agrupa por temas, no por cursos ni módulos: Docencia, con los bloques «Ingeniería de datos» y «Ciencia de datos e IA», luego Biblioteca y Proyectos IA-ML. El curso de origen solo se indica en la línea de metadatos de cada lección.
 - Librerías por CDN con versión fijada: marked, KaTeX y marked-katex-extension (fórmulas `$...$` y `$$...$$`).
 - Los recursos de una entrada viven en `entradas/<id>/`. En el Markdown se referencian **desde la raíz del sitio** (`entradas/<id>/imagen.gif`), porque el HTML resultante se inserta en la página principal.
@@ -47,14 +47,14 @@ GitHub Pages es público. Muchas carpetas del Drive contienen libros con copyrig
 
 ## Vista previa local
 
-No hay build, lint ni tests. `fetch` no funciona con `file://`, así que hace falta un servidor estático. En este equipo no hay Python (solo el acceso directo de la Microsoft Store), así que se usa el de la skill:
+No hay build, lint ni tests. `fetch` no funciona con `file://`, así que hace falta un servidor estático. Sirve el de la skill o, ahora que hay Python 3.14 instalado (para el usuario, con `winget`), `python -m http.server 8000`:
 
 ```powershell
 & .\.claude\skills\migrar-drive\servidor.ps1 -Raiz (Get-Location).Path   # luego abrir http://localhost:8000/
 ```
 
-Para comprobar que una entrada se renderiza bien (fórmulas, tablas, imágenes) sin abrir el navegador, se puede hacer una captura con Edge en modo headless y revisarla:
+Para comprobar que una entrada se renderiza bien (fórmulas, tablas, imágenes) sin abrir el navegador, se puede hacer una captura con Chrome en modo headless y revisarla. Edge no está instalado en este equipo. El perfil aparte (`--user-data-dir`) evita chocar con el Chrome que tenga abierto el usuario, y `Start-Process -Wait` espera a que termine la captura:
 
 ```powershell
-& "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --window-size=1100,2600 --virtual-time-budget=8000 --screenshot="<ruta>\captura.png" "http://localhost:8000/#<id>"
+Start-Process -Wait "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" '--headless=new --disable-gpu --user-data-dir="<carpeta temporal>\perfil" --window-size=1100,2600 --virtual-time-budget=8000 --screenshot="<ruta>\captura.png" http://localhost:8000/#<id>'
 ```

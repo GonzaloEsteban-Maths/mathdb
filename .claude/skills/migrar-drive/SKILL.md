@@ -123,7 +123,7 @@ No toques `app.js`, `estilo.css` ni `index.html`. Una entrada nueva es solo cont
 
 ## 6. Comprobar
 
-Arranca el servidor en segundo plano (`& .\.claude\skills\migrar-drive\servidor.ps1 -Raiz (Get-Location).Path`; en este equipo no hay Python) y haz una captura headless de Edge como indica `CLAUDE.md`. Si capturas `index.html` directamente, la lección sale **en blanco**: Edge headless no completa la View Transition. Captura una copia temporal (`prueba-tmp.html`) con `<script>document.startViewTransition=null</script>` justo antes de `<script src="app.js">`, abriendo `http://localhost:8000/prueba-tmp.html#<id>`. Revisa en la captura:
+Arranca el servidor en segundo plano (`& .\.claude\skills\migrar-drive\servidor.ps1 -Raiz (Get-Location).Path`; o `python -m http.server 8000`) y haz una captura headless de Chrome como indica `CLAUDE.md`. Si capturas `index.html` directamente, la lección sale **en blanco**: Chrome headless no completa la View Transition. Captura una copia temporal (`prueba-tmp.html`) con `<script>document.startViewTransition=null</script>` justo antes de `<script src="app.js">`, abriendo `http://localhost:8000/prueba-tmp.html#<id>`. Revisa en la captura:
 - que las fórmulas se ven bien (KaTeX marca en rojo las que fallan);
 - que las imágenes cargan y las tablas no se desbordan;
 - que el menú marca la entrada y muestra la ruta encima del título.
