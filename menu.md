@@ -1,6 +1,16 @@
 - [Inicio](#inicio)
 - [Grafo de conocimiento](#grafo)
 - Docencia
+  - Programación
+    - Introducción a Python
+      - [1 · Primeros pasos y strings](#python-01-primeros-pasos)
+      - [2 · Estructuras de datos](#python-02-estructuras-datos)
+      - [3 · Estructuras de control](#python-03-control)
+      - [4 · Errores y funciones](#python-04-errores-funciones)
+      - [5 · Funciones II y módulos](#python-05-funciones-modulos)
+      - [6 · Archivos](#python-06-archivos)
+      - [7 · Generadores, lambda y decoradores](#python-07-funcional)
+      - [8 · Programación orientada a objetos](#python-08-poo)
   - Ingeniería de datos
     - [SQL y formas normales](#sql-formas-normales)
     - [Modelado dimensional (Kimball)](#modelado-dimensional)

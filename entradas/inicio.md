@@ -4,6 +4,7 @@
 
 ## Últimas lecciones
 
+- [Introducción a Python](#python-01-primeros-pasos): curso en 8 lecciones de 2-3 horas, de las variables a la programación orientada a objetos, cada una con su hoja de teoría y su hoja de ejercicios. *Laner · Módulo 6*
 - [An Introduction to Statistical Learning (Python)](#an-introduction-to-statistical-learning): el ISLP de James, Witten, Hastie, Tibshirani y Taylor, de la regresión lineal al *deep learning*, con su índice y las ideas clave. *Biblioteca · Machine learning*
 - [RNA no supervisadas (SOM)](#rna-no-supervisadas): aprendizaje competitivo, mapas autoorganizados y una segmentación de clientes que hace rentable una campaña de marketing. *Laner · Módulo 2*
 - [Distribuciones de probabilidad](#distribuciones-probabilidad): PDF y CDF, media, mediana y moda, transformada inversa y nueve problemas de examen con sus resultados. *Clases particulares · Simulación numérica*
@@ -25,4 +26,4 @@
 
 ## Cómo está organizado
 
-El menú de la izquierda agrupa las lecciones por temas: en Docencia, ingeniería de datos por un lado y ciencia de datos e IA por otro. Los elementos en gris todavía no tienen lección.
+El menú de la izquierda agrupa las lecciones por temas: en Docencia, programación, ingeniería de datos, ciencia de datos e IA, y matemáticas. Los elementos en gris todavía no tienen lección.

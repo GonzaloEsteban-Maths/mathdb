@@ -63,6 +63,7 @@ async function mostrar() {
     main.querySelectorAll('code.language-python').forEach(resaltar);
     main.classList.toggle('notebook', html.includes('<!-- notebook -->'));
     if (main.matches('.notebook')) pintarNotebook();
+    main.classList.toggle('roman', id.endsWith('-ejercicios'));   // hojas de ejercicios en tipografía Roman
     const activo = menu.querySelector(`a[href="#${id}"]`);
     menu.querySelectorAll('a').forEach(a => a.classList.toggle('activo', a === activo));
     const ruta = [];
