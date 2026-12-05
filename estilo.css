@@ -19,6 +19,9 @@ a { color: var(--acento); }
 code { font: .85em ui-monospace, Consolas, monospace; background: var(--codigo); padding: .1em .35em; border-radius: 4px; }
 pre { background: var(--codigo); padding: .8rem 1rem; border-radius: 6px; overflow-x: auto; line-height: 1.45; }
 pre code { padding: 0; }
+/* Hojas de ejercicios (<id>-ejercicios): tipografía Roman, como un examen en LaTeX. El código sigue en monoespaciada. */
+#main.roman { font-family: 'Latin Modern Roman', 'CMU Serif', 'Times New Roman', Times, serif; font-size: 1.07rem; }
+
 /* Salidas de notebooks (bloques ```text): sin fondo y con una barra lateral, para distinguirlas del código. */
 pre:has(> .language-text, > .language-out) { background: none; border-left: 3px solid var(--borde); border-radius: 0; }
 pre > :is(.language-text, .language-out) { background: none; }
